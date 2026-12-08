@@ -150,7 +150,14 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      {!isEmbedPage && (
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 flex items-center justify-center">
+          <img src="/actes-logo.png" alt="" className="w-[70vw] max-w-xl select-none opacity-[0.1]" />
+        </div>
+      )}
+      <div className="relative z-[1]">
+        <Outlet />
+      </div>
       {!isEmbedPage && <AssistantWidget />}
       <Toaster position="top-center" />
       <ShareSheet />
