@@ -55,5 +55,6 @@ use the editor.
 - Deye uses the same family → model → documents drill-down; families, series matching and official manuals (deyeinverter.com, content-verified) in src/lib/deye-families.ts; why: one consistent flow per brand.
 - Li Power uses the same direct capacity → documents flow as Deye/Solis; capacity matching lives in src/lib/lipower-families.ts; why: one consistent flow per inverter brand.
 - Suntech uses the same direct capacity → documents flow; power-range matching in src/lib/suntech-families.ts; why: one consistent flow per brand.
+- Brand views show only the latest datasheet per product; older/regional sheets go in document-list.ts `superseded`; why: user asked to remove duplicate spec cards.
 - Share reviewed document revision deduplication and local cover fallback candidates through document-list.ts and DocumentCover; why: all brands must preserve translations and distinct variants while avoiding duplicate/replaced sheets and broken imported covers.
 - Brand views show all brand documents as large cover cards (same card as All) by default; family/model buttons only filter, and a "الكل" button resets; why: user wants every file visible at once.

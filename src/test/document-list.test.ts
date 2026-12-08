@@ -24,15 +24,16 @@ describe("reviewed product document lists", () => {
   it.each(["NeoPower 4", "LEGEND 112C"] as const)("removes the duplicate English catalog for HiTHIUM %s", (model) => {
     expect(allHithiumDocuments([catalog(`HiTHIUM ${model}`)], model).filter((d) => d.doc_type === "datasheet")).toHaveLength(1);
   });
-  it("preserves the genuinely different HeroEE 16 variants but removes the extra catalog", () => {
-    expect(allHithiumDocuments([catalog("HiTHIUM 16 LV")], "MaxPower 16").map((d) => d.id)).toEqual(["hithium-heroee16-2026-10", "hithium-heroee16-2026-05", "hithium-heroee16-install-manual", "hithium-heroee16-warranty"]);
+  it("keeps only the latest HeroEE 16 datasheet", () => {
+    expect(allHithiumDocuments([catalog("HiTHIUM 16 LV")], "MaxPower 16").map((d) => d.id)).toEqual(["hithium-heroee16-2026-10", "hithium-heroee16-install-manual", "hithium-heroee16-warranty"]);
   });
-  it("removes the superseded Fidus PK revision but preserves the distinct EU and P variants", () => {
+  it("keeps only the latest Fidus datasheet", () => {
     const ids = allPylontechDocuments(manifest, [], "Fidus 5.12kWh").map((d) => d.id);
     expect(ids).not.toContain("pylontech-19");
-    expect(ids).toContain("pylontech-14");
-    expect(ids).toContain("pylontech-23");
-    expect(ids).toContain("pylontech-20");
+    expect(ids).toContain("pylontech-10");
+    expect(ids).not.toContain("pylontech-14");
+    expect(ids).not.toContain("pylontech-23");
+    expect(ids).not.toContain("pylontech-20");
   });
   it("keeps Arabic Pylontech manuals accessible after removing the main manual tab", () => {
     const c = catalog("دليل بايلونتك M5A-180", "ar");

@@ -2,7 +2,13 @@ import { docFile, type BrandDoc } from "@/lib/brand-docs";
 
 /** Reviewed revisions of the same document; distinct regional/model variants stay separate. */
 const superseded: Record<string, string> = {
-  "pylontech-19": "pylontech-14",
+  "pylontech-19": "pylontech-10",
+  // Latest datasheet only (user request): older and regional Fidus / HeroEE 16 sheets are hidden.
+  "pylontech-23": "pylontech-10",
+  "pylontech-20": "pylontech-10",
+  "pylontech-14": "pylontech-10",
+  "pylontech-18": "pylontech-0",
+  "hithium-heroee16-2026-05": "hithium-heroee16-2026-10",
 };
 
 export function uniqueDocuments(docs: BrandDoc[]): BrandDoc[] {
