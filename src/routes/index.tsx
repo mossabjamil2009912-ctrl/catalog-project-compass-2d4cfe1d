@@ -133,8 +133,15 @@ function Index() {
   const { data: brandDocs = [], isPending: pylPending, isError: pylError, refetch: retryDocs } = useQuery({ ...brandDocsQuery, enabled: isPylontech });
   const docsPending = isPylontech && pylPending;
   const docsError = isPylontech && pylError;
-  const modelDocs = useMemo(() => !model ? [] : isSuntech ? allSuntechDocuments(langCatalogs, model as SuntechModel) : isLipower ? allLipowerDocuments(langCatalogs, model as LipowerModel) : isDeye ? allDeyeDocuments(langCatalogs, model as DeyeModel) : isSolis ? allSolisDocuments(langCatalogs, model as SolisModel) : isHithium ? allHithiumDocuments(langCatalogs, model as HithiumModel)
-    : allPylontechDocuments(brandDocs, langCatalogs, model as PylontechModel), [brandDocs, model, langCatalogs, isHithium, isSolis, isDeye, isLipower, isSuntech]);
+  const docsFor = (m: string) => isSuntech ? allSuntechDocuments(langCatalogs, m as SuntechModel) : isLipower ? allLipowerDocuments(langCatalogs, m as LipowerModel) : isDeye ? allDeyeDocuments(langCatalogs, m as DeyeModel) : isSolis ? allSolisDocuments(langCatalogs, m as SolisModel) : isHithium ? allHithiumDocuments(langCatalogs, m as HithiumModel)
+    : allPylontechDocuments(brandDocs, langCatalogs, m as PylontechModel);
+  const modelDocs = useMemo(() => {
+    if (!docsBrand) return [];
+    const ms = model ? [model] : selectedFamily ? selectedFamily.models : families.flatMap((f) => f.models);
+    const seen = new Set<string>();
+    return ms.flatMap((m) => docsFor(m)).filter((d) => !seen.has(d.id) && !!seen.add(d.id));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [brandDocs, model, family, cat, langCatalogs]);
   const visibleDocs = modelDocs.filter((d) => !q.trim() || norm(`${d.title} ${d.product}`).includes(norm(q.trim())));
   const showGrid = !docsBrand;
   const [fuzzy, setFuzzy] = useState<string[]>([]);
@@ -226,26 +233,28 @@ function Index() {
       </div>
       {docsBrand && (
         <section className="-mt-4 mb-6 space-y-3 border-b border-border pb-4">
-          {selectedFamily && (!flatModels || model) && (
+          {false && (
             <nav className="flex items-center justify-center gap-1 text-xs text-muted-foreground" aria-label="المسار">
               <button onClick={() => (model ? setModel(null) : setFamily(null))} className="rounded-full border border-border px-2.5 py-1 hover:text-primary">‹ رجوع</button>
               <button onClick={() => { setFamily(null); setModel(null); }} className="px-1 hover:text-primary">{cat}</button>
               {!flatModels && <><span>›</span>
-              <button onClick={() => setModel(null)} className="px-1 hover:text-primary">{selectedFamily.label}</button></>}
+              <button onClick={() => setModel(null)} className="px-1 hover:text-primary">{selectedFamily?.label}</button></>}
               {model && <><span>›</span><span dir="ltr" className="font-bold text-foreground">{model}</span></>}
             </nav>
           )}
-          {!selectedFamily && (
+          {!flatModels && (
             <div className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center" aria-label={`عائلات ${cat}`}>
+              <Button size="sm" variant={!family ? "default" : "outline"} className="shrink-0" onClick={() => { setFamily(null); setModel(null); }}>الكل</Button>
               {families.map((f) => (
-                <Button key={f.id} size="sm" variant="outline" className="shrink-0" onClick={() => { setFamily(f.id); setModel(null); }}>{f.label}</Button>
+                <Button key={f.id} size="sm" variant={family === f.id ? "default" : "outline"} className="shrink-0" onClick={() => { setFamily(family === f.id ? null : f.id); setModel(null); }}>{f.label}</Button>
               ))}
             </div>
           )}
-          {selectedFamily && !model && (
+          {selectedFamily && (
             <div dir="ltr" className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center" aria-label={`موديلات ${cat}`}>
+              {flatModels && <Button size="sm" variant={!model ? "default" : "outline"} className="shrink-0" onClick={() => setModel(null)}>الكل</Button>}
               {selectedFamily.models.map((m) => (
-                <Button key={m} size="sm" variant="outline" className="shrink-0" onClick={() => setModel(m)}>{m}</Button>
+                <Button key={m} size="sm" variant={model === m ? "default" : "outline"} className="shrink-0" onClick={() => setModel(model === m ? null : m)}>{m}</Button>
               ))}
             </div>
           )}
@@ -290,9 +299,9 @@ function Index() {
           ))}
         </div>
       )}
-      {docsBrand && model && (docsPending ? <p className="py-8 text-center text-sm text-muted-foreground">جارٍ تحميل الوثائق…</p>
+      {docsBrand && (docsPending ? <p className="py-8 text-center text-sm text-muted-foreground">جارٍ تحميل الوثائق…</p>
         : docsError ? <div className="py-8 text-center"><p className="mb-3 text-sm text-muted-foreground">تعذر تحميل الوثائق.</p><Button variant="outline" onClick={() => retryDocs()}>إعادة المحاولة</Button></div>
-        : <BrandDocList key={model} docs={visibleDocs} />)}
+        : <BrandDocList key={`${cat}-${family}-${model}`} docs={visibleDocs} />)}
       <CatalogViewer id={openId} cover={openCover} onClose={() => setOpenId(null)} />
     </main>
   );

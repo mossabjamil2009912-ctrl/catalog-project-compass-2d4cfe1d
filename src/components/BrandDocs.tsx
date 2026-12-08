@@ -80,19 +80,22 @@ export function BrandDocList({ docs }: { docs: BrandDoc[] }) {
   const labels: Record<string, string> = { datasheet: "المواصفات الفنية", manual: "دليل الاستخدام", guide: "تعليمات المنتج والتركيب", compatibility: "توافق الانفرترات", certificate: "شهادة اعتماد", warranty: "الضمان", firmware: "البرامج والتحديثات" };
   if (!docs.length) return <p className="py-8 text-center text-sm text-muted-foreground">لا توجد وثائق مطابقة.</p>;
   return (
-    <section className="divide-y divide-border" aria-label="وثائق المنتج">
+    <section className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4" aria-label="وثائق المنتج">
       {docs.map((d) => (
-        <div key={d.id} className="flex items-center gap-2 py-3">
-          <Button variant="ghost" onClick={() => setOpen(d)} aria-label={`فتح ${d.title}`} className="h-auto min-w-0 flex-1 justify-start gap-3 whitespace-normal px-1 py-2 text-start">
-            <span className="flex h-16 w-12 shrink-0 items-center justify-center overflow-hidden rounded border border-border bg-muted">
-              <DocumentCover sources={documentCoverSources(d)} className="h-full w-full object-contain" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="mb-1 block text-xs font-medium text-primary">{labels[d.doc_type] ?? "وثيقة"} · {d.language === "ar" ? "عربي" : d.language.toUpperCase()}</span>
-              <span dir="auto" className="block break-words text-right text-sm font-semibold leading-relaxed [overflow-wrap:anywhere]">{d.title}</span>
-            </span>
-          </Button>
-          <SaveButton doc={d} />
+        <div key={d.id} className="group relative overflow-hidden rounded-2xl border border-border bg-card transition hover:-translate-y-1 hover:border-primary hover:shadow-glow">
+          <button type="button" onClick={() => setOpen(d)} aria-label={`فتح ${d.title}`} className="block w-full text-right">
+            <div className="relative aspect-[3/4] bg-muted">
+              <DocumentCover sources={documentCoverSources(d)} alt={d.title} className="h-full w-full object-contain" />
+              <span className={`absolute right-2 top-2 rounded-full px-2.5 py-0.5 text-xs font-bold ${d.language === "ar" ? "bg-destructive text-destructive-foreground" : "bg-blue-600 text-white"}`}>
+                {d.language === "ar" ? "عربي" : "English"}
+              </span>
+            </div>
+            <div className="p-3 pl-12">
+              <h2 dir="auto" className="line-clamp-2 text-xs font-bold leading-snug group-hover:text-primary">{d.title}</h2>
+              <p className="mt-1 text-xs text-muted-foreground">{labels[d.doc_type] ?? "وثيقة"}</p>
+            </div>
+          </button>
+          <div className="absolute bottom-2 left-2"><SaveButton doc={d} /></div>
         </div>
       ))}
       {open && <DocViewer doc={open} onClose={() => setOpen(null)} />}
