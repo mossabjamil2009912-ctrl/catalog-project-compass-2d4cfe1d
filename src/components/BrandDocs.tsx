@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { CheckCircle2, Download, FileText, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
-import { docFile, reviewedManualsOnly, type BrandDoc } from "@/lib/brand-docs";
+import { docFile, orderDocs, reviewedManualsOnly, type BrandDoc } from "@/lib/brand-docs";
 import { PdfPages } from "@/components/PdfPages";
 import { isPdfSaved, loadPdfBytes } from "@/lib/pdf-cache";
 import { Button } from "@/components/ui/button";
@@ -81,7 +81,7 @@ export function BrandDocList({ docs }: { docs: BrandDoc[] }) {
   if (!docs.length) return <p className="py-8 text-center text-sm text-muted-foreground">لا توجد وثائق مطابقة.</p>;
   return (
     <section className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4" aria-label="وثائق المنتج">
-      {docs.map((d) => (
+      {orderDocs(docs).map((d) => (
         <div key={d.id} className="group relative overflow-hidden rounded-2xl border border-border bg-card transition hover:-translate-y-1 hover:border-primary hover:shadow-glow">
           <button type="button" onClick={() => setOpen(d)} aria-label={`فتح ${d.title}`} className="block w-full text-right">
             <div className="relative aspect-[3/4] bg-muted">

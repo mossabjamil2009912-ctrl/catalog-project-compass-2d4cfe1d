@@ -66,3 +66,10 @@ export function sortDocs<T extends { language: string; product: string; title: s
     (a, b) => Number(a.language !== "en") - Number(b.language !== "en") || a.product.localeCompare(b.product) || a.title.localeCompare(b.title),
   );
 }
+
+/** Approved order for every brand: datasheets, then manuals/guides, then other files, certificates last. */
+const DOC_ORDER = ["datasheet", "manual", "guide", "compatibility", "warranty", "firmware", "certificate"];
+export function orderDocs<T extends { doc_type: string }>(docs: T[]): T[] {
+  const rank = (t: string) => { const i = DOC_ORDER.indexOf(t); return i < 0 ? DOC_ORDER.length - 1.5 : i; };
+  return docs.map((d, i) => [d, i] as const).sort((a, b) => rank(a[0].doc_type) - rank(b[0].doc_type) || a[1] - b[1]).map(([d]) => d);
+}
