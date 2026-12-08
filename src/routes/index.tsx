@@ -223,8 +223,8 @@ function Index() {
         />
       </div>
 
-      <div className="mb-8 flex gap-2 overflow-x-auto pb-2 sm:flex-wrap sm:justify-center">
-        <Chip active={!cat} onClick={() => setCat(null)}>الكل</Chip>
+      <div className="mb-4 flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center">
+        <Chip active={!cat} onClick={() => setCat(null)}>{ALL_LABEL[lang]}</Chip>
         {BRANDS.map((b) => (
           <Chip key={b.name} active={cat === b.name} onClick={() => { setCat(b.name); setFamily(null); setModel(null); }}>
             {b.name}
@@ -232,7 +232,7 @@ function Index() {
         ))}
       </div>
       {docsBrand && (
-        <section className="-mt-4 mb-6 space-y-3 border-b border-border pb-4">
+        <section className="-mt-2 mb-4 space-y-1 border-b border-border pb-3">
           {false && (
             <nav className="flex items-center justify-center gap-1 text-xs text-muted-foreground" aria-label="المسار">
               <button onClick={() => (model ? setModel(null) : setFamily(null))} className="rounded-full border border-border px-2.5 py-1 hover:text-primary">‹ رجوع</button>
@@ -244,17 +244,17 @@ function Index() {
           )}
           {!flatModels && (
             <div className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center" aria-label={`عائلات ${cat}`}>
-              <Button size="sm" variant={!family ? "default" : "outline"} className="shrink-0" onClick={() => { setFamily(null); setModel(null); }}>الكل</Button>
+              <Button size="sm" variant={!family ? "default" : "outline"} className="h-7 shrink-0 rounded-full px-3 text-xs">{ALL_LABEL[lang]}</Button>
               {families.map((f) => (
-                <Button key={f.id} size="sm" variant={family === f.id ? "default" : "outline"} className="shrink-0" onClick={() => { setFamily(family === f.id ? null : f.id); setModel(null); }}>{f.label}</Button>
+                <Button key={f.id} size="sm" variant={family === f.id ? "default" : "outline"} className="h-7 shrink-0 rounded-full px-3 text-xs" onClick={() => { setFamily(family === f.id ? null : f.id); setModel(null); }}>{f.label}</Button>
               ))}
             </div>
           )}
           {selectedFamily && (
             <div dir="ltr" className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center" aria-label={`موديلات ${cat}`}>
-              {flatModels && <Button size="sm" variant={!model ? "default" : "outline"} className="shrink-0" onClick={() => setModel(null)}>الكل</Button>}
+              {flatModels && <Button size="sm" variant={!model ? "default" : "outline"} className="h-6 shrink-0 rounded-full px-2.5 text-[11px]" onClick={() => setModel(null)}>{ALL_LABEL[lang]}</Button>}
               {selectedFamily.models.map((m) => (
-                <Button key={m} size="sm" variant={model === m ? "default" : "outline"} className="shrink-0" onClick={() => setModel(model === m ? null : m)}>{m}</Button>
+                <Button key={m} size="sm" variant={model === m ? "default" : "outline"} className="h-6 shrink-0 rounded-full px-2.5 text-[11px]" onClick={() => setModel(model === m ? null : m)}>{m}</Button>
               ))}
             </div>
           )}
@@ -311,6 +311,8 @@ async function shareCatalog(id: string, title: string) {
   const url = catalogUrl(id);
   await shareLink(title, url);
 }
+
+const ALL_LABEL: Record<"ar" | "en", string> = { ar: "الكل", en: "All" };
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {
   return (
