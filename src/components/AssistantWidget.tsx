@@ -6,7 +6,7 @@ import { askAssistant } from "@/lib/catalog.functions";
 import { speakable } from "@/lib/speakable";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-const mark = { url: "/actes-mark.png" };
+const mark = { url: "/actes-logo.png" };
 
 import type { CatalogAttachment } from "@/lib/catalog-send";
 
@@ -217,7 +217,7 @@ export function AssistantWidget({ embedded = false }: { embedded?: boolean }) {
         <button
           onClick={() => setOpen(true)}
           aria-label="المساعد الذكي"
-          className="assistant-fab fixed bottom-5 left-5 z-50 flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border-[3px] border-foreground bg-card p-2 shadow-glow ring-2 ring-foreground/50 ring-offset-2 ring-offset-background transition-transform hover:scale-105"
+          className="assistant-fab fixed bottom-5 left-5 z-50 flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border-[3px] border-foreground bg-white p-1.5 shadow-glow ring-2 ring-foreground/50 ring-offset-2 ring-offset-background transition-transform hover:scale-105"
         >
           <img src={mark.url} alt="ACTES" className="h-full w-full object-contain" />
         </button>
@@ -233,7 +233,7 @@ export function AssistantWidget({ embedded = false }: { embedded?: boolean }) {
         >
           <div className="flex items-center justify-between bg-gradient-to-l from-[#1e3a5f] to-[#2b5480] px-4 py-3 text-white">
             <div className="flex items-center gap-2 font-semibold">
-              <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-card p-1.5">
+              <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-white p-1">
                 <img src={mark.url} alt="ACTES" className="h-full w-full object-contain" />
                 <span className="absolute -bottom-0.5 -left-0.5 h-3 w-3 rounded-full border-2 border-background bg-emerald-500" />
               </span>
