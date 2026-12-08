@@ -19,15 +19,10 @@ export function reviewedManualsOnly(docs: BrandDoc[]): BrandDoc[] {
 /** In-app copy first; the manufacturer link is the fallback. */
 export const docFile = (d: BrandDoc) => d.asset_url ?? d.url;
 
-/** Shared accessory files and certificates have separate brand-wide views. */
-export function brandViewDocs<T extends { id: string; doc_type: string; document_group?: string }>(docs: T[], certificates: boolean, dataloggers = false): T[] {
+/** Every file, certificates and dataloggers included, sits with its product; each shown once. */
+export function brandViewDocs<T extends { id: string }>(docs: T[], _certificates = false, _dataloggers = false): T[] {
   const seen = new Set<string>();
-  return docs.filter((d) => {
-    const matches = certificates ? d.doc_type === "certificate" : dataloggers
-      ? d.document_group === "dataloggers" && d.doc_type !== "certificate"
-      : d.doc_type !== "certificate" && d.document_group !== "dataloggers";
-    return matches && !seen.has(d.id) && !!seen.add(d.id);
-  });
+  return docs.filter((d) => !seen.has(d.id) && !!seen.add(d.id));
 }
 
 /** Docs of one type, optionally one product. */

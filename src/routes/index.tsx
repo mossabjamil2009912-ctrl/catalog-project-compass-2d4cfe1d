@@ -116,8 +116,8 @@ function Index() {
   const family = selection.family ?? null;
   const model = selection.model ?? null;
   const navigate = Route.useNavigate();
-  const certificates = selection.docView === "certificates";
-  const dataloggers = selection.docView === "dataloggers";
+  const certificates = false;
+  const dataloggers = false;
   const select = (brand: string | null, family: string | null, model: string | null, certificates = false, dataloggers = false) =>
     navigate({ search: { ...(brand ? { brand } : {}), ...(family ? { family } : {}), ...(model ? { model } : {}), docView: certificates ? "certificates" : dataloggers ? "dataloggers" : "documents" }, replace: true });
   const isPylontech = cat === "Pylontech";
@@ -260,8 +260,6 @@ function Index() {
           {!flatModels && (
             <div className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center" aria-label={`عائلات ${cat}`}>
               <Button size="sm" variant={!family && !certificates && !dataloggers ? "default" : "outline"} className="h-7 shrink-0 rounded-full px-3 text-xs" onClick={() => { select(cat, null, null); }}>{ALL_LABEL[lang]}</Button>
-              <Button size="sm" variant={certificates ? "default" : "outline"} className="h-7 shrink-0 rounded-full px-3 text-xs" onClick={() => { select(cat, null, null, true); }}>{CERTIFICATES_LABEL[lang]}</Button>
-              {isDeye && <Button size="sm" variant={dataloggers ? "default" : "outline"} className="h-7 shrink-0 rounded-full px-3 text-xs" onClick={() => { select(cat, null, null, false, true); }}>{DATALOGGERS_LABEL[lang]}</Button>}
               {families.map((f) => (
                 <Button key={f.id} size="sm" variant={family === f.id ? "default" : "outline"} className="h-7 shrink-0 rounded-full px-3 text-xs" onClick={() => { select(cat, family === f.id ? null : f.id, null); }}>{f.label}</Button>
               ))}
@@ -270,11 +268,9 @@ function Index() {
           {selectedFamily && (
             <div dir="ltr" className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center" aria-label={`موديلات ${cat}`}>
               {flatModels && <><Button size="sm" variant={!model && !certificates && !dataloggers ? "default" : "outline"} className="h-6 shrink-0 rounded-full px-2.5 text-[11px]" onClick={() => { select(cat, family, null); }}>{ALL_LABEL[lang]}</Button>
-              <Button size="sm" variant={certificates ? "default" : "outline"} className="h-6 shrink-0 rounded-full px-2.5 text-[11px]" onClick={() => { select(cat, null, null, true); }}>{CERTIFICATES_LABEL[lang]}</Button>
-              {isSolis && <Button size="sm" variant={dataloggers ? "default" : "outline"} className="h-6 shrink-0 rounded-full px-2.5 text-[11px]" onClick={() => { select(cat, null, null, false, true); }}>{DATALOGGERS_LABEL[lang]}</Button>}</>}
               {selectedFamily.models.map((m) => (
                 <Button key={m} size="sm" variant={model === m ? "default" : "outline"} className="h-6 shrink-0 rounded-full px-2.5 text-[11px]" onClick={() => { select(cat, family, model === m ? null : m); }}>{m}</Button>
-              ))}
+              ))}</>}
             </div>
           )}
         </section>
@@ -332,8 +328,6 @@ async function shareCatalog(id: string, title: string) {
 }
 
 const ALL_LABEL: Record<"ar" | "en", string> = { ar: "الكل", en: "All" };
-const DATALOGGERS_LABEL: Record<"ar" | "en", string> = { ar: "الداتا لوقر", en: "Data Loggers" };
-const CERTIFICATES_LABEL: Record<"ar" | "en", string> = { ar: "الشهادات", en: "Certificates" };
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {
   return (
