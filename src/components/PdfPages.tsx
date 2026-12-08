@@ -61,7 +61,7 @@ export function PdfPages({ id, url, cover }: { id: string; url: string; cover?: 
         const canvases = Array.from({ length: pdf.numPages }, (_, i) => {
           const canvas = document.createElement("canvas");
           canvas.style.aspectRatio = `${fb.width} / ${fb.height}`;
-          canvas.className = "mx-auto mb-2 block w-full rounded-lg bg-white shadow sm:w-auto sm:max-w-full sm:max-h-[calc(95vh-9rem)]";
+          canvas.className = "mx-auto mb-2 block w-full rounded-lg bg-white shadow";
           canvas.dataset["i"] = String(i);
           box.appendChild(canvas);
           return canvas;
@@ -144,7 +144,7 @@ export function PdfPages({ id, url, cover }: { id: string; url: string; cover?: 
       >
         {({ zoomIn, zoomOut, resetTransform }) => (<>
         <div className="sticky top-0 z-10 mb-2 flex justify-center gap-1">
-          <button type="button" onClick={() => zoomOut(0.5)} aria-label="تصغير" className="rounded-full border border-border bg-card p-2 shadow"><ZoomOut className="h-4 w-4" /></button>
+          <button type="button" onClick={() => zoomOut(0.5)} disabled={!zoomed} aria-label="تصغير" className="rounded-full border border-border bg-card p-2 shadow disabled:opacity-40"><ZoomOut className="h-4 w-4" /></button>
           <button type="button" onClick={() => resetTransform()} aria-label="الحجم الأصلي" className="rounded-full border border-border bg-card p-2 shadow"><RotateCcw className="h-4 w-4" /></button>
           <button type="button" onClick={() => zoomIn(0.5)} aria-label="تكبير" className="rounded-full border border-border bg-card p-2 shadow"><ZoomIn className="h-4 w-4" /></button>
         </div>
