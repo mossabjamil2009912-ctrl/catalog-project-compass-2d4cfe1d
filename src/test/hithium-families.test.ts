@@ -21,9 +21,17 @@ describe("HiTHIUM families", () => {
 describe("HiTHIUM official documents", () => {
   it("attach the HeroEE 16 datasheets only to MaxPower 16", async () => {
     const { allHithiumDocuments } = await import("@/lib/hithium-families");
-    expect(allHithiumDocuments([], "MaxPower 16")).toHaveLength(3);
-    expect(allHithiumDocuments([], "NeoPower 4")).toHaveLength(2);
-    expect(allHithiumDocuments([], "LEGEND 112C")).toHaveLength(1);
-    expect(allHithiumDocuments([], "LEGEND 112S")).toHaveLength(0);
+    expect(allHithiumDocuments([], "MaxPower 16")).toHaveLength(6);
+    expect(allHithiumDocuments([], "NeoPower 4")).toHaveLength(3);
+    expect(allHithiumDocuments([], "LEGEND 112C")).toHaveLength(3);
+    expect(allHithiumDocuments([], "LEGEND 112S")).toHaveLength(1);
+  });
+  it("lists Deye only under MaxPower 16 and Solis under MaxPower 16 and LEGEND 112C", async () => {
+    const { allHithiumDocuments } = await import("@/lib/hithium-families");
+    const ids = (m: Parameters<typeof allHithiumDocuments>[1]) => allHithiumDocuments([], m).map((d) => d.id);
+    expect(ids("MaxPower 16")).toContain("hithium-deye-lv-list");
+    expect(ids("LEGEND 112C")).not.toContain("hithium-deye-lv-list");
+    expect(ids("LEGEND 112C")).toContain("hithium-solis-matching");
+    expect(ids("NeoPower 4")).not.toContain("hithium-solis-matching");
   });
 });

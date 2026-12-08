@@ -15,6 +15,12 @@ import warPdf from "@/assets/brand-docs/hithium/heroee16-warranty.pdf.asset.json
 import warCover from "@/assets/brand-docs/hithium/heroee16-warranty.webp.asset.json";
 import legendDs from "@/assets/brand-docs/hithium/legend112c-datasheet.pdf.asset.json";
 import legendDsCover from "@/assets/brand-docs/hithium/legend112c-datasheet.webp.asset.json";
+import cellPdf from "@/assets/brand-docs/hithium/cell314-datasheet.pdf.asset.json";
+import cellCover from "@/assets/brand-docs/hithium/cell314-datasheet.webp.asset.json";
+import deyeLv from "@/assets/brand-docs/deye/battery-lv.pdf.asset.json";
+import deyeLvC from "@/assets/brand-docs/deye/battery-lv.webp.asset.json";
+import solisBat from "@/assets/brand-docs/solis/battery-matching.pdf.asset.json";
+import solisBatC from "@/assets/brand-docs/solis/battery-matching.webp.asset.json";
 
 /** Official hithium.com files whose content names the model explicitly. */
 export const HITHIUM_OFFICIAL_DOCS: BrandDoc[] = [
@@ -32,6 +38,13 @@ export const HITHIUM_OFFICIAL_DOCS: BrandDoc[] = [
     url: "https://solar.com.bd/wp-content/uploads/assets/files/hithium-heroee-neopower-4-l12314es-user-manual.pdf", asset_url: neoUm.url, cover: neoUmCover.url, page_count: 10, supported_models: ["NeoPower 4"] },
   { id: "hithium-legend112c-datasheet", doc_type: "datasheet", product: "LEGEND 112C", title: "HeroEE LEGEND 112C — Datasheet (112.5kWh C&I)", language: "en",
     url: "https://kbeenergy.me/wp-content/uploads/2026/03/3_1_LEGEND-112C-CI-1.pdf", asset_url: legendDs.url, cover: legendDsCover.url, page_count: 2, supported_models: ["LEGEND 112C"] },
+  // Shared ids: each file shows once in the brand view and under every listed model.
+  ...(["NeoPower 4", "MaxPower 16", "LEGEND 112C", "LEGEND 112S"] as const).map((m): BrandDoc => ({ id: "hithium-cell314-datasheet", doc_type: "guide", product: m, title: "HiTHIUM 314Ah LFP Cell (LFP71173207) — Datasheet", language: "en",
+    url: "https://www.lifepo4cells.eu/docs/hithium-lfp71173207-314ah-lifepo4-cell-datasheet.pdf", asset_url: cellPdf.url, cover: cellCover.url, page_count: 2, supported_models: [m] })),
+  { id: "hithium-deye-lv-list", doc_type: "guide", product: "MaxPower 16", title: "Deye — Approved LV Battery List (HeroEE MaxPower 16)", language: "en",
+    url: "https://www.deyeinverter.com/deyeinverter/2026/12/04/Deye-Approved-Battery-list-DY-LV48-0133-1.pdf", asset_url: deyeLv.url, cover: deyeLvC.url, page_count: 10, supported_models: ["MaxPower 16"] },
+  ...(["MaxPower 16", "LEGEND 112C"] as const).map((m): BrandDoc => ({ id: "hithium-solis-matching", doc_type: "guide", product: m, title: "Solis — Battery Matching List (HeroEE 16 / LEGEND 112C)", language: "en",
+    url: "https://cmsdata.solisinverters.com/uploads/file/Solis-Battery-Matching-GLOBAL-Pamphlet.pdf", asset_url: solisBat.url, cover: solisBatC.url, page_count: 34, supported_models: [m] })),
 ];
 
 /** Grouping mirrors HiTHIUM / HeroEE official product classification. */
