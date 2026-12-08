@@ -30,3 +30,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Python backup tooling caches
+__pycache__/
+*.pyc

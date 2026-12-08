@@ -61,3 +61,5 @@ use the editor.
 - Brand document cards are ordered by orderDocs in brand-docs.ts (datasheet → manual/guide → others → certificate) inside BrandDocList; why: one approved order for every brand.
 - Database data is backed up as CSV in backup/database (bash scripts/backup_db.sh; restore with scripts/restore_db.sh, CDN files with scripts/restore_assets.py, steps in backup/RESTORE.md); why: importing the GitHub repo into another account must restore everything.
 - Keep reviewed Solis video associations in solis-videos.ts; insert cards before certificates and load players only when opened, so unrelated series cannot masquerade as exact-model installation instructions.
+- Archive CDN bytes in checksummed Git-sized parts under backup/assets; restore and rewrite literal asset URLs before inserting catalog rows, so imports do not depend on the original account.
+- Full Cloud data snapshots come from the product Export data control; label older CSV snapshots explicitly and never claim Git import restores live data or secrets automatically.

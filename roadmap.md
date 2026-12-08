@@ -1,4 +1,7 @@
 # Roadmap
+- [x] Archive all 562 CDN pointers as independent checksummed Git-sized copies; full unpack verification and 6 archive tests passed
+- [ ] Add current full Cloud data export (waiting for owner to upload Export data result)
+- [ ] Confirm newest changes reach GitHub (Git sync status is owner-controlled)
 - [x] Separate datalogger/monitoring documents into an adjacent brand-wide button; Solis (6) and Deye (4), desktop/mobile, Arabic/English and All/Certificates exclusion verified
 - [x] Separate brand certificates buttons; six brands, desktop/mobile, English labels and product reset verified
 - [x] Connect GitHub API in the newly moved workspace; account verified

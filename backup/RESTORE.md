@@ -1,15 +1,31 @@
-# استعادة المشروع كاملاً / Full restore
+# استعادة المشروع من GitHub
 
-This repo holds everything: code, database schema, database data and the list of all files.
+## ماذا تحفظ هذه النسخة؟
 
-1. Import this GitHub repo into Lovable and enable Lovable Cloud.
-2. Schema: apply `drizzle/migrations/*.sql` (ask the agent: "apply the migrations").
-3. Data: `bash scripts/restore_db.sh` loads `backup/database/*.csv`
-   (categories, catalogs, catalog_chunks with embeddings, catalog_profiles, app_settings).
-4. Files (PDFs, covers): `python3 scripts/restore_assets.py` re-downloads every file
-   listed in `*.asset.json` from the original site and uploads it into the new project.
-   Files under `public/` are already in the repo.
-5. Re-connect secrets/connectors (GitHub, AI) in the new workspace — secrets are never stored in Git.
-6. Optional: `python3 scripts/index_catalogs.py chunks|profiles` fills any missing embeddings.
+- كود التطبيق والملفات الموجودة في `public/`.
+- مخطط الجداول والسياسات والبحث في `drizzle/migrations/`؛ استيراد الكود لا يطبّقه تلقائيًا.
+- ملفات CSV الموجودة في `backup/database/` هي نسخة سابقة، **وليست ضمانًا لأحدث بيانات الموقع**.
+- نسخ فعلية من ملفات CDN في `backup/assets/`، مقسمة إلى أجزاء أقل من 10MB مع بصمات SHA-256. لا تحتاج هذه النسخ إلى بقاء الحساب أو الموقع القديم متاحًا. `manifest.json` يحدد العدد والملفات غير المتاحة إن وجدت.
+- كلمات المرور والمفاتيح السرية والاتصالات لا تُحفظ في GitHub. هذه النسخة لا تنقل حسابات المستخدمين أو كلمات مرورهم.
 
-Refresh the data backup any time: `bash scripts/backup_db.sh` then commit.
+## حالة النسخة المحفوظة
+
+تم تنزيل وفحص 562 ملف CDN دون إخفاقات، وحفظها في 549 جزءًا بإجمالي نحو 801MB (أكبر جزء 8MiB). تم التحقق من استعادة كل الملفات ومطابقة بصماتها؛ الرفع إلى حساب جديد واستعادة قاعدة البيانات لم يُجربا على مشروع آخر. النسخ السابقة تتضمن 66 كتالوجًا و926 صفحة نصية و63 ملخصًا و6 فئات؛ تحديث هذه البيانات ينتظر تصديرًا جديدًا من المالك.
+
+## قبل النقل إلى حساب آخر
+
+1. صدّر البيانات الحالية من Lovable: **المزيد → قاعدة البيانات → إدارة → الإعدادات → تصدير البيانات**. ارفع التصدير في محادثة المشروع لضمّه إلى النسخة. صفحة التصدير لا تستورد البيانات.
+2. عند إضافة أو تغيير ملفات، شغّل `python3 scripts/backup_assets.py` ثم `python3 scripts/restore_assets.py` للتحقق من الأجزاء.
+3. تأكد من اكتمال `backup/assets/manifest.json` ومن حفظ التغييرات في GitHub. تحقق من آخر تعديل في المستودع عبر **إعدادات المشروع → Git**؛ اتصال GitHub API وحده ليس مزامنة للكود.
+4. احتفظ بالمستودع خاصًا إن كانت النسخة تضم بيانات غير عامة.
+
+## في الحساب الجديد
+
+1. استورد كود المستودع إلى مشروع Lovable جديد، ثم فعّل Lovable Cloud.
+2. اطلب من المساعد تطبيق مخطط الجداول والسياسات الموجود في ملفات migrations، بعد مراجعة ملاءمته للمشروع الجديد.
+3. شغّل `python3 scripts/restore_assets.py --upload` داخل المشروع الجديد. يتحقق من كل جزء، يرفع الملفات إلى تخزين المشروع الجديد، ويحدّث الروابط النصية في الكود وقوائم الوثائق ونسخ CSV. يجب تنفيذ هذه الخطوة **قبل** استعادة صفوف الكتالوجات.
+4. اطلب من المساعد استعادة بيانات التطبيق من التصدير المرفق أو نسخ CSV القديمة، مع الحفاظ على معرفات الكتالوجات وعلاقاتها. لا تفترض أن نسخ CSV القديمة تحتوي كل الجداول الحالية. السكريبت القديم `restore_db.sh` مخصص لبيئة تسمح بإدخال صفوف عبر psql، وليس استيرادًا تلقائيًا عند فتح GitHub.
+5. أعد ربط الخدمات وإعداد تسجيل الدخول والمفاتيح السرية من إعدادات المشروع الجديد؛ لا تنسخ إعدادات الحساب القديم أو بيانات دخوله.
+6. اختبر عرض الماركات، فتح PDF، تشغيل الفيديو، البحث والمساعد، ثم انشر الموقع الجديد.
+
+**لا توجد استعادة تلقائية كاملة بمجرد استيراد GitHub.** الكود والنسخ المحفوظة تنتقل، لكن تفعيل Cloud، استعادة البيانات وإعادة الاتصالات خطوات منفصلة.
