@@ -115,7 +115,7 @@ export const SOLIS_OFFICIAL_DOCS: BrandDoc[] = [
     ["s5wifi-flyer", "guide", "S5-WiFi-ST Datalogger — Datasheet V3.9", "S5-WiFi-ST-Global-Flyer-V3,9.pdf", mon_s5wifi_flyer, mon_s5wifi_flyer_c, 2],
     ["soliscloud-quick", "guide", "SolisCloud App — Quick Start Guide", "SolisCloud_Quick_Start_User_Guide.pdf", mon_soliscloud_quick, mon_soliscloud_quick_c, 18],
     ["soliscloud-owner", "guide", "SolisCloud Monitoring System V3.0 — Owner Guide", "SolisCloud_Monitoring_System_V3,0_Owner(20260423).pdf", mon_soliscloud_owner, mon_soliscloud_owner_c, 48],
-  ] as const).map(([id, doc_type, title, file, pdf, cover, pages]): BrandDoc => ({ id: `solis-${id}`, doc_type, product, title, language: "en", url: `${SRC}${file}`, asset_url: pdf.url, cover: cover.url, page_count: pages, supported_models: [model] }))),
+  ] as const).map(([id, doc_type, title, file, pdf, cover, pages]): BrandDoc => ({ document_group: "dataloggers", id: `solis-${id}`, doc_type, product, title, language: "en", url: `${SRC}${file}`, asset_url: pdf.url, cover: cover.url, page_count: pages, supported_models: [model] }))),
 ];
 
 export function allSolisDocuments(

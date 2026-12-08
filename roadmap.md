@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Separate datalogger/monitoring documents into an adjacent brand-wide button; Solis (6) and Deye (4), desktop/mobile, Arabic/English and All/Certificates exclusion verified
 - [x] Separate brand certificates buttons; six brands, desktop/mobile, English labels and product reset verified
 - [x] Connect GitHub API in the newly moved workspace; account verified
 - [x] Add reviewed Solis video cards; desktop/mobile filters, covers, direct video playback and certificate order verified. The 75–125K manufacturer page has no playable source; no substitute series added.

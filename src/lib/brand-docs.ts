@@ -8,7 +8,7 @@ export const DOC_TYPES = [
 // Pylontech publishes no separate warranty or firmware files, so they have no button.
 export type DocType = (typeof DOC_TYPES)[number]["id"] | "warranty" | "firmware";
 
-export type BrandDoc = { id: string; doc_type: string; product: string; title: string; language: string; url: string; asset_url?: string; cover?: string | null; verified_full_manual?: boolean; supported_models?: string[]; page_count?: number; source_page?: string; catalog_id?: string };
+export type BrandDoc = { document_group?: "dataloggers"; id: string; doc_type: string; product: string; title: string; language: string; url: string; asset_url?: string; cover?: string | null; verified_full_manual?: boolean; supported_models?: string[]; page_count?: number; source_page?: string; catalog_id?: string };
 
 /** Once reviewed manuals exist, do not mix in unrelated company models or quick guides. */
 export function reviewedManualsOnly(docs: BrandDoc[]): BrandDoc[] {
@@ -19,10 +19,15 @@ export function reviewedManualsOnly(docs: BrandDoc[]): BrandDoc[] {
 /** In-app copy first; the manufacturer link is the fallback. */
 export const docFile = (d: BrandDoc) => d.asset_url ?? d.url;
 
-/** Certificates have their own brand-wide view, never the normal product list. */
-export function brandViewDocs<T extends { id: string; doc_type: string }>(docs: T[], certificates: boolean): T[] {
+/** Shared accessory files and certificates have separate brand-wide views. */
+export function brandViewDocs<T extends { id: string; doc_type: string; document_group?: string }>(docs: T[], certificates: boolean, dataloggers = false): T[] {
   const seen = new Set<string>();
-  return docs.filter((d) => (d.doc_type === "certificate") === certificates && !seen.has(d.id) && !!seen.add(d.id));
+  return docs.filter((d) => {
+    const matches = certificates ? d.doc_type === "certificate" : dataloggers
+      ? d.document_group === "dataloggers" && d.doc_type !== "certificate"
+      : d.doc_type !== "certificate" && d.document_group !== "dataloggers";
+    return matches && !seen.has(d.id) && !!seen.add(d.id);
+  });
 }
 
 /** Docs of one type, optionally one product. */

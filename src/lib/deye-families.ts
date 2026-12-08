@@ -113,7 +113,7 @@ export const DEYE_OFFICIAL_DOCS: BrandDoc[] = [
     ["lsw3-guide", "Stick Logger LSW-3-C — Quick Guide", "https://www.deyeinverter.com/deyeinverter/2025/06/24/%5Bb%5Ddatasheet_lsw-3-c_250624_en.pdf", lsw3, lsw3C, 2],
     ["stick-datasheet", "Stick Logger (LSW-3/5/6, LSE-4W) — Datasheet 2026", "https://www.deyeinverter.com/deyeinverter/2026/06/01/BDatasheetStickLogger20260601en.pdf", stick, stickC, 2],
     ["cloud-wifi", "Deye Cloud App — Wi-Fi Configuration Manual", "https://www.deyeinverter.com/deyeinverter/2025/12/04/DeyeCloudOperationManualforWi-FiConfiguration.pdf", cloudWifi, cloudWifiC, 11],
-  ] as const).map(([id, title, url, pdf, cover, pages]): BrandDoc => ({ id: `deye-${id}`, doc_type: "guide", product, title, language: "en", url, asset_url: pdf.url, cover: cover.url, page_count: pages, supported_models: [model] }))),
+  ] as const).map(([id, title, url, pdf, cover, pages]): BrandDoc => ({ document_group: "dataloggers", id: `deye-${id}`, doc_type: "guide", product, title, language: "en", url, asset_url: pdf.url, cover: cover.url, page_count: pages, supported_models: [model] }))),
 ];
 
 export function allDeyeDocuments(
