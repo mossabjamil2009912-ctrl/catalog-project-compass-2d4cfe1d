@@ -13,6 +13,6 @@ Sources: live manufacturer download API (`https://en.pylontech.com.cn/prod-api/a
 
 ## Unavailable exact-model full manuals
 
-No verified public manufacturer download found for RV12100CH, RV12200, RV12314 or L260-HY. Keep their catalog sheets; do not attach RV12100 or L260-OMNI files. M1D has product instructions but no newly verified full operation manual. Public Voltdeer product pages did not yield an accessible PDF link (two page requests timed out).
+No verified public manufacturer download found for RV12100CH, RV12200, RV12314 or L260-HY. Keep their catalog sheets; do not attach L260-OMNI files. The owner confirmed RV12100CH is the same battery as RV12100, so the RV12100 operation manual is attached to it. M1D has product instructions but no newly verified full operation manual. Public Voltdeer product pages did not yield an accessible PDF link (two page requests timed out).
 
 No downloadable warranty or carbon-footprint certificate was found in the live download listing for these exact products; news that a certification exists is not a PDF document.
