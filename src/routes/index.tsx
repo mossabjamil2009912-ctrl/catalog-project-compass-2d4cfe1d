@@ -217,13 +217,13 @@ function Index() {
           onClick={cycleLang}
           aria-label="تبديل لغة الكتالوجات المعروضة بين العربية والإنجليزية"
           title={lang === "ar" ? "تعرض العربية فقط — اضغط لعرض الإنجليزية" : "تعرض الإنجليزية فقط — اضغط لعرض العربية"}
-          className="absolute left-10 top-0 flex h-9 items-center gap-1 rounded-full border border-primary bg-primary/10 px-2.5 text-xs font-bold text-primary transition"
+          className="absolute left-10 top-0 flex h-9 items-center gap-1 rounded-full border border-primary bg-primary px-2.5 text-xs font-bold text-primary-foreground transition"
         >
           {lang === "ar" ? "عربي" : "EN"}
         </button>
         <img src={logo.url} alt="ACTES" className="mx-auto mb-4 h-14 w-auto object-contain sm:h-16" />
         <h1 className="text-3xl font-bold sm:text-4xl">
-          مكتبة <span className="rounded-lg bg-primary px-3 py-1 text-primary-foreground">الكتالوجات</span>
+          مكتبة <span className="text-primary">الكتالوجات</span>
         </h1>
         <p className="mt-2 text-muted-foreground">ابحث عن كتالوج المنتج</p>
       </header>
@@ -294,7 +294,7 @@ function Index() {
               <button type="button" onPointerEnter={() => prefetch(c.id)} onPointerDown={() => prefetch(c.id)} onClick={() => setOpenId(c.id)} className="block w-full text-right">
                 <div className="relative aspect-[3/4] bg-muted">
                   <DocumentCover sources={documentCoverSources({ id: c.id, cover: coverSource(c) })} alt={c.title} className="h-full w-full object-contain" />
-                  <span className={`absolute right-2 top-2 rounded-full px-2.5 py-0.5 text-xs font-bold ${c.language === "en" ? "bg-primary text-primary-foreground" : "bg-blue-600 text-white"}`}>
+                  <span className="absolute right-2 top-2 rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold text-primary-foreground">
                     {c.language === "en" ? "English" : "عربي"}
                   </span>
                 </div>

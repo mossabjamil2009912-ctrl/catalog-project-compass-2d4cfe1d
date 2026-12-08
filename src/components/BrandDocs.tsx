@@ -90,7 +90,7 @@ export function BrandDocList({ docs, beforeCertificates }: { docs: BrandDoc[]; b
           <button type="button" onClick={() => setOpen(d)} aria-label={`فتح ${d.title}`} className="block w-full text-right">
             <div className="relative aspect-[3/4] bg-muted">
               <DocumentCover sources={documentCoverSources(d)} alt={d.title} className="h-full w-full object-contain" />
-              <span className={`absolute right-2 top-2 rounded-full px-2.5 py-0.5 text-xs font-bold ${d.language === "ar" ? "bg-blue-600 text-white" : "bg-primary text-primary-foreground"}`}>
+              <span className="absolute right-2 top-2 rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold text-primary-foreground">
                 {d.language === "ar" ? "عربي" : "English"}
               </span>
             </div>
