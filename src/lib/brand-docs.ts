@@ -19,6 +19,12 @@ export function reviewedManualsOnly(docs: BrandDoc[]): BrandDoc[] {
 /** In-app copy first; the manufacturer link is the fallback. */
 export const docFile = (d: BrandDoc) => d.asset_url ?? d.url;
 
+/** Certificates have their own brand-wide view, never the normal product list. */
+export function brandViewDocs<T extends { id: string; doc_type: string }>(docs: T[], certificates: boolean): T[] {
+  const seen = new Set<string>();
+  return docs.filter((d) => (d.doc_type === "certificate") === certificates && !seen.has(d.id) && !!seen.add(d.id));
+}
+
 /** Docs of one type, optionally one product. */
 export function docsFor(docs: BrandDoc[], type: string, product: string | null): BrandDoc[] {
   return sortDocs(docs.filter((d) => d.doc_type === type && (!product || d.product === product)));

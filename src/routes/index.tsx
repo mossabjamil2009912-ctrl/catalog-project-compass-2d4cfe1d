@@ -16,6 +16,7 @@ import { getRecent, prefetchCatalog } from "@/lib/pdf-cache";
 import { updatedCatalogAssets } from "@/lib/catalog-updates";
 import { fetchWithCatalogSnapshot } from "@/lib/catalog-snapshot";
 import { BrandDocList, brandDocsQuery } from "@/components/BrandDocs";
+import { brandViewDocs } from "@/lib/brand-docs";
 import { Button } from "@/components/ui/button";
 import { DocumentCover } from "@/components/DocumentCover";
 import { documentCoverSources } from "@/lib/document-list";
@@ -44,6 +45,8 @@ export const catalogsQuery = queryOptions({
 });
 
 export const Route = createFileRoute("/")({
+  validateSearch: (search: Record<string, unknown>): { docView?: string } =>
+    typeof search["docView"] === "string" ? { docView: search["docView"] } : {},
   head: () => ({
     meta: [
       { title: "مكتبة الكتالوجات — كل منتجاتنا في مكان واحد" },
@@ -107,6 +110,10 @@ function Index() {
   const [cat, setCat] = useState<string | null>(null);
   const [family, setFamily] = useState<string | null>(null);
   const [model, setModel] = useState<string | null>(null);
+  const { docView } = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const certificates = docView === "certificates";
+  const setCertificates = (value: boolean) => navigate({ search: (prev) => ({ ...prev, docView: value ? "certificates" : "documents" }), replace: true });
   const isPylontech = cat === "Pylontech";
   const isHithium = cat === "HiTHIUM";
   const isSolis = cat === "Solis";
@@ -139,12 +146,12 @@ function Index() {
     : allPylontechDocuments(brandDocs, langCatalogs, m as PylontechModel);
   const modelDocs = useMemo(() => {
     if (!docsBrand) return [];
-    const ms = model ? [model] : selectedFamily ? selectedFamily.models : families.flatMap((f) => f.models);
+    const ms = certificates ? families.flatMap((f) => f.models) : model ? [model] : selectedFamily ? selectedFamily.models : families.flatMap((f) => f.models);
     const seen = new Set<string>();
     return ms.flatMap((m) => docsFor(m)).filter((d) => !seen.has(d.id) && !!seen.add(d.id));
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [brandDocs, model, family, cat, langCatalogs]);
-  const visibleDocs = modelDocs.filter((d) => !q.trim() || norm(`${d.title} ${d.product}`).includes(norm(q.trim())));
+  }, [brandDocs, model, family, cat, langCatalogs, certificates]);
+  const visibleDocs = brandViewDocs(modelDocs, certificates).filter((d) => !q.trim() || norm(`${d.title} ${d.product}`).includes(norm(q.trim())));
   const showGrid = !docsBrand;
   const [fuzzy, setFuzzy] = useState<string[]>([]);
   const [openId, setOpenId] = useState<string | null>(null);
@@ -226,9 +233,9 @@ function Index() {
       </div>
 
       <div className="mb-4 flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center">
-        <Chip active={!cat} onClick={() => setCat(null)}>{ALL_LABEL[lang]}</Chip>
+        <Chip active={!cat} onClick={() => { setCat(null); setCertificates(false); }}>{ALL_LABEL[lang]}</Chip>
         {BRANDS.map((b) => (
-          <Chip key={b.name} active={cat === b.name} onClick={() => { setCat(b.name); setFamily(null); setModel(null); }}>
+          <Chip key={b.name} active={cat === b.name} onClick={() => { setCat(b.name); setFamily(null); setModel(null); setCertificates(false); }}>
             {b.name}
           </Chip>
         ))}
@@ -246,17 +253,19 @@ function Index() {
           )}
           {!flatModels && (
             <div className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center" aria-label={`عائلات ${cat}`}>
-              <Button size="sm" variant={!family ? "default" : "outline"} className="h-7 shrink-0 rounded-full px-3 text-xs">{ALL_LABEL[lang]}</Button>
+              <Button size="sm" variant={!family && !certificates ? "default" : "outline"} className="h-7 shrink-0 rounded-full px-3 text-xs" onClick={() => { setFamily(null); setModel(null); setCertificates(false); }}>{ALL_LABEL[lang]}</Button>
+              <Button size="sm" variant={certificates ? "default" : "outline"} className="h-7 shrink-0 rounded-full px-3 text-xs" onClick={() => { setFamily(null); setModel(null); setCertificates(true); }}>{CERTIFICATES_LABEL[lang]}</Button>
               {families.map((f) => (
-                <Button key={f.id} size="sm" variant={family === f.id ? "default" : "outline"} className="h-7 shrink-0 rounded-full px-3 text-xs" onClick={() => { setFamily(family === f.id ? null : f.id); setModel(null); }}>{f.label}</Button>
+                <Button key={f.id} size="sm" variant={family === f.id ? "default" : "outline"} className="h-7 shrink-0 rounded-full px-3 text-xs" onClick={() => { setFamily(family === f.id ? null : f.id); setModel(null); setCertificates(false); }}>{f.label}</Button>
               ))}
             </div>
           )}
           {selectedFamily && (
             <div dir="ltr" className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center" aria-label={`موديلات ${cat}`}>
-              {flatModels && <Button size="sm" variant={!model ? "default" : "outline"} className="h-6 shrink-0 rounded-full px-2.5 text-[11px]" onClick={() => setModel(null)}>{ALL_LABEL[lang]}</Button>}
+              {flatModels && <><Button size="sm" variant={!model && !certificates ? "default" : "outline"} className="h-6 shrink-0 rounded-full px-2.5 text-[11px]" onClick={() => { setModel(null); setCertificates(false); }}>{ALL_LABEL[lang]}</Button>
+              <Button size="sm" variant={certificates ? "default" : "outline"} className="h-6 shrink-0 rounded-full px-2.5 text-[11px]" onClick={() => { setModel(null); setCertificates(true); }}>{CERTIFICATES_LABEL[lang]}</Button></>}
               {selectedFamily.models.map((m) => (
-                <Button key={m} size="sm" variant={model === m ? "default" : "outline"} className="h-6 shrink-0 rounded-full px-2.5 text-[11px]" onClick={() => setModel(model === m ? null : m)}>{m}</Button>
+                <Button key={m} size="sm" variant={model === m ? "default" : "outline"} className="h-6 shrink-0 rounded-full px-2.5 text-[11px]" onClick={() => { setModel(model === m ? null : m); setCertificates(false); }}>{m}</Button>
               ))}
             </div>
           )}
@@ -303,7 +312,7 @@ function Index() {
       )}
       {docsBrand && (docsPending ? <p className="py-8 text-center text-sm text-muted-foreground">جارٍ تحميل الوثائق…</p>
         : docsError ? <div className="py-8 text-center"><p className="mb-3 text-sm text-muted-foreground">تعذر تحميل الوثائق.</p><Button variant="outline" onClick={() => retryDocs()}>إعادة المحاولة</Button></div>
-        : <BrandDocList key={`${cat}-${family}-${model}`} docs={visibleDocs} beforeCertificates={isSolis && solisVideos(model, q).length > 0 ? <SolisVideoCards videos={solisVideos(model, q)} lang={lang} /> : null} />)}
+        : <BrandDocList key={`${cat}-${family}-${model}-${certificates}`} docs={visibleDocs} beforeCertificates={!certificates && isSolis && solisVideos(model, q).length > 0 ? <SolisVideoCards videos={solisVideos(model, q)} lang={lang} /> : null} />)}
       <CatalogViewer id={openId} cover={openCover} onClose={() => setOpenId(null)} />
     </main>
   );
@@ -315,6 +324,7 @@ async function shareCatalog(id: string, title: string) {
 }
 
 const ALL_LABEL: Record<"ar" | "en", string> = { ar: "الكل", en: "All" };
+const CERTIFICATES_LABEL: Record<"ar" | "en", string> = { ar: "الشهادات", en: "Certificates" };
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {
   return (
