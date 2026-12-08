@@ -213,13 +213,13 @@ function Index() {
         <p className="mt-2 text-muted-foreground">ابحث عن كتالوج المنتج</p>
       </header>
 
-      <div className="relative mx-auto mb-5 max-w-2xl">
-        <Search className="absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
+      <div className="relative mx-auto mb-5 max-w-xs">
+        <Search className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="ابحث باسم المنتج أو الموديل أو القدرة..."
-          className="w-full rounded-2xl border-2 border-foreground bg-card py-4 pl-4 pr-12 text-lg outline-none transition placeholder:text-sm focus:border-emerald-500"
+          placeholder="ابحث باسم المنتج أو الموديل..."
+          className="w-full rounded-xl border-2 border-foreground bg-card py-2 pl-3 pr-9 text-sm outline-none transition placeholder:text-xs focus:border-emerald-500"
         />
       </div>
 
