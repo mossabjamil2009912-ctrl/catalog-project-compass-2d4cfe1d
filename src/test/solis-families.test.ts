@@ -31,3 +31,15 @@ describe("every official Solis document belongs to its own capacity", () => {
     expect(d.supported_models?.every((m) => __model(m) === d.product)).toBe(true);
   });
 });
+
+import { SOLIS_OFFICIAL_DOCS as ALL_SOLIS } from "@/lib/solis-families";
+describe("solis shared documents", () => {
+  it("lists each shared file once and hides the old V3.8 sheet", () => {
+    const ids = ALL_SOLIS.map((d) => d.id);
+    const all = SOLIS_FAMILIES.flatMap((f) => f.models).flatMap((m) => allSolisDocuments([], m));
+    const unique = [...new Set(all.map((d) => d.id))];
+    expect(unique.filter((i) => i === "solis-battery-matching")).toHaveLength(1);
+    expect(all.filter((d) => d.id === "solis-s2wl-manual").length).toBeGreaterThan(1);
+    expect(ids).not.toContain("solis-s58-datasheet");
+  });
+});
