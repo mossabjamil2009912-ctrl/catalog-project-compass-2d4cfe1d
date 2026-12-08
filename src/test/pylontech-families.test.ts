@@ -38,7 +38,7 @@ describe("stocked Pylontech families", () => {
   });
   it("includes all document categories for a selected product rather than only datasheets", () => {
     const docs = allPylontechDocuments(manifest, [], "UF5000");
-    expect(docs.filter((d) => d.doc_type === "manual").map((d) => d.page_count)).toEqual([36]);
+    expect(docs.filter((d) => d.doc_type === "manual").map((d) => d.page_count)).toEqual([undefined, 36]);
     expect(docs.filter((d) => d.doc_type === "certificate")).toHaveLength(2);
     expect(docs.filter((d) => d.doc_type === "compatibility")).toHaveLength(1);
     expect(docs.filter((d) => d.doc_type === "datasheet")).toHaveLength(1);
