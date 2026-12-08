@@ -43,7 +43,7 @@ function DocViewer({ doc, onClose }: { doc: BrandDoc; onClose: () => void }) {
   }, [onClose]);
   return (
     <div className="viewer-fade fixed inset-0 z-50 flex items-center justify-center bg-foreground/60 p-2 sm:p-6" onClick={onClose}>
-      <div className="flex h-full max-h-[95vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-border bg-card" onClick={(e) => e.stopPropagation()}>
+      <div className="flex h-full max-h-[95vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-border bg-card" onClick={(e) => e.stopPropagation()}>
         <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 border-b border-border p-2">
           <a href={docFile(doc)} download className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 font-semibold text-primary-foreground"><Download className="h-4 w-4" /> تحميل</a>
           <h2 dir="auto" className="min-w-0 break-words text-sm font-bold">{doc.title}</h2>

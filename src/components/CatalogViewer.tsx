@@ -46,7 +46,7 @@ export function CatalogViewer({ id, cover, onClose }: { id: string | null; cover
   return (
     <div className="viewer-fade fixed inset-0 z-50 flex items-center justify-center bg-foreground/60 p-2 sm:p-6" onClick={onClose}>
       <div
-        className="viewer-slide flex h-full max-h-[95vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-glow"
+        className="viewer-slide flex h-full max-h-[95vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-glow"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex flex-wrap items-center gap-2 border-b border-border p-2 sm:p-3">
