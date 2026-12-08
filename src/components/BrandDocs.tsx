@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { CheckCircle2, Download, FileText, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
@@ -75,13 +75,17 @@ export function SaveAllDocs({ docs }: { docs: BrandDoc[] }) {
   );
 }
 
-export function BrandDocList({ docs }: { docs: BrandDoc[] }) {
+export function BrandDocList({ docs, beforeCertificates }: { docs: BrandDoc[]; beforeCertificates?: ReactNode }) {
   const [open, setOpen] = useState<BrandDoc | null>(null);
   const labels: Record<string, string> = { datasheet: "المواصفات الفنية", manual: "دليل الاستخدام", guide: "تعليمات المنتج والتركيب", compatibility: "توافق الانفرترات", certificate: "شهادة اعتماد", warranty: "الضمان", firmware: "البرامج والتحديثات" };
-  if (!docs.length) return <p className="py-8 text-center text-sm text-muted-foreground">لا توجد وثائق مطابقة.</p>;
+  const ordered = orderDocs(docs);
+  const firstCertificate = ordered.findIndex((d) => d.doc_type === "certificate");
+  if (!docs.length && !beforeCertificates) return <p className="py-8 text-center text-sm text-muted-foreground">لا توجد وثائق مطابقة.</p>;
   return (
     <section className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4" aria-label="وثائق المنتج">
-      {orderDocs(docs).map((d) => (
+      {ordered.map((d, index) => (
+        <Fragment key={d.id}>
+        {index === firstCertificate && beforeCertificates}
         <div key={d.id} className="group relative overflow-hidden rounded-2xl border border-border bg-card transition hover:-translate-y-1 hover:border-primary hover:shadow-glow">
           <button type="button" onClick={() => setOpen(d)} aria-label={`فتح ${d.title}`} className="block w-full text-right">
             <div className="relative aspect-[3/4] bg-muted">
@@ -97,7 +101,9 @@ export function BrandDocList({ docs }: { docs: BrandDoc[] }) {
           </button>
           <div className="absolute bottom-2 left-2"><SaveButton doc={d} /></div>
         </div>
+        </Fragment>
       ))}
+      {firstCertificate === -1 && beforeCertificates}
       {open && <DocViewer doc={open} onClose={() => setOpen(null)} />}
     </section>
   );

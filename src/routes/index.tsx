@@ -21,6 +21,8 @@ import { DocumentCover } from "@/components/DocumentCover";
 import { documentCoverSources } from "@/lib/document-list";
 import { allPylontechDocuments, PYLONTECH_FAMILIES, type PylontechModel } from "@/lib/pylontech-families";
 import { allSolisDocuments, SOLIS_FAMILIES, type SolisModel } from "@/lib/solis-families";
+import { solisVideos } from "@/lib/solis-videos";
+import { SolisVideoCards } from "@/components/SolisVideoCards";
 import { allLipowerDocuments, LIPOWER_FAMILIES, type LipowerModel } from "@/lib/lipower-families";
 import { allSuntechDocuments, SUNTECH_FAMILIES, type SuntechModel } from "@/lib/suntech-families";
 import { allDeyeDocuments, deyeFamilies, type DeyeModel } from "@/lib/deye-families";
@@ -301,7 +303,7 @@ function Index() {
       )}
       {docsBrand && (docsPending ? <p className="py-8 text-center text-sm text-muted-foreground">جارٍ تحميل الوثائق…</p>
         : docsError ? <div className="py-8 text-center"><p className="mb-3 text-sm text-muted-foreground">تعذر تحميل الوثائق.</p><Button variant="outline" onClick={() => retryDocs()}>إعادة المحاولة</Button></div>
-        : <BrandDocList key={`${cat}-${family}-${model}`} docs={visibleDocs} />)}
+        : <BrandDocList key={`${cat}-${family}-${model}`} docs={visibleDocs} beforeCertificates={isSolis && solisVideos(model, q).length > 0 ? <SolisVideoCards videos={solisVideos(model, q)} lang={lang} /> : null} />)}
       <CatalogViewer id={openId} cover={openCover} onClose={() => setOpenId(null)} />
     </main>
   );

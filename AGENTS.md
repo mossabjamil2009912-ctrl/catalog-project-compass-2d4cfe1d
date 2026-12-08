@@ -60,3 +60,4 @@ use the editor.
 - Brand views show all brand documents as large cover cards (same card as All) by default; family/model buttons only filter, and a "الكل" button resets; why: user wants every file visible at once.
 - Brand document cards are ordered by orderDocs in brand-docs.ts (datasheet → manual/guide → others → certificate) inside BrandDocList; why: one approved order for every brand.
 - Database data is backed up as CSV in backup/database (bash scripts/backup_db.sh; restore with scripts/restore_db.sh, CDN files with scripts/restore_assets.py, steps in backup/RESTORE.md); why: importing the GitHub repo into another account must restore everything.
+- Keep reviewed Solis video associations in solis-videos.ts; insert cards before certificates and load players only when opened, so unrelated series cannot masquerade as exact-model installation instructions.

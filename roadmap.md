@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Add reviewed Solis video cards; desktop/mobile filters, covers, direct video playback and certificate order verified. The 75–125K manufacturer page has no playable source; no substitute series added.
 - [x] HiTHIUM: drop family bar; Deye: single/three phase bar
 - [x] Remove main manual/storage buttons; audit all product document lists, repair cover fallbacks, and remove confirmed/replaced duplicate specifications without hiding distinct variants or translations; 67 product/language selections and 245 covers verified, 97 tests passed, Deye/A300/Suntech manuals opened.
 - [x] Audit official Pylontech documents for all stocked models, restore 42 PDFs/covers, associate verified shared files, and show named product documents without type tabs; 13-model mobile/desktop browsing and PDF viewing verified
