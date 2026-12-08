@@ -34,3 +34,12 @@ describe("every official Deye document belongs to its own capacity", () => {
     expect(d.supported_models?.every((m) => __model(m) === d.product)).toBe(true);
   });
 });
+
+describe("Deye approved battery lists follow the series they name", () => {
+  it("HV list covers 30-50K and 60-80K only, LV list covers the low-voltage series", () => {
+    const hv = __docs.filter((d) => d.id === "deye-battery-hv").map((d) => d.product);
+    const lv = __docs.filter((d) => d.id === "deye-battery-lv").map((d) => d.product);
+    expect(hv).toEqual(["30-50K", "60-80K"]);
+    expect(lv).toEqual(["3-6K", "7.6-12K", "12-18K", "14-20K"]);
+  });
+});

@@ -41,6 +41,18 @@ import d6080_datasheet from "@/assets/brand-docs/deye/d6080-datasheet.pdf.asset.
 import d6080_datasheet_c from "@/assets/brand-docs/deye/d6080-datasheet.webp.asset.json";
 import d6080_declaration from "@/assets/brand-docs/deye/d6080-declaration.pdf.asset.json";
 import d6080_declaration_c from "@/assets/brand-docs/deye/d6080-declaration.webp.asset.json";
+import batLv from "@/assets/brand-docs/deye/battery-lv.pdf.asset.json";
+import batLvC from "@/assets/brand-docs/deye/battery-lv.webp.asset.json";
+import batHv from "@/assets/brand-docs/deye/battery-hv.pdf.asset.json";
+import batHvC from "@/assets/brand-docs/deye/battery-hv.webp.asset.json";
+import lsw5 from "@/assets/brand-docs/deye/lsw5-guide.pdf.asset.json";
+import lsw5C from "@/assets/brand-docs/deye/lsw5-guide.webp.asset.json";
+import lsw3 from "@/assets/brand-docs/deye/lsw3-guide.pdf.asset.json";
+import lsw3C from "@/assets/brand-docs/deye/lsw3-guide.webp.asset.json";
+import stick from "@/assets/brand-docs/deye/stick-datasheet.pdf.asset.json";
+import stickC from "@/assets/brand-docs/deye/stick-datasheet.webp.asset.json";
+import cloudWifi from "@/assets/brand-docs/deye/cloud-wifi.pdf.asset.json";
+import cloudWifiC from "@/assets/brand-docs/deye/cloud-wifi.webp.asset.json";
 
 /** Two phase bars (user request): single phase LV, then all three phase LV/HV/C&I series. */
 export const DEYE_FAMILIES = [
@@ -85,6 +97,17 @@ export const DEYE_OFFICIAL_DOCS: BrandDoc[] = [
   { id: "deye-d3050-declaration", doc_type: "certificate", product: "30-50K", title: "SUN-(29.9-50)K-SG01HP3-EU-BM4 — EU Declaration of Conformity", language: "en", url: "https://hqcdn.hqsmartcloud.com/deyeinverter/2026/08/13/HybridinverterEUDeclaration-SUN-299-50K-SG01HP3-EU-BM4DOC-DY260608004.pdf", asset_url: d3050_declaration.url, cover: d3050_declaration_c.url, page_count: 2, supported_models: ["SUN-29.9-50K-SG01HP3-EU-BM4"] },
   { id: "deye-d6080-datasheet", doc_type: "datasheet", product: "60-80K", title: "SUN-(60-80)K-SG02HP3-EU-EM6 — Datasheet (2026)", language: "en", url: "https://hqcdn.hqsmartcloud.com/deyeinverter/2026/09/12/BDatasheetSUN-60-80K-SG02HP3-EU-EM620260911en.pdf", asset_url: d6080_datasheet.url, cover: d6080_datasheet_c.url, page_count: 2, supported_models: ["SUN-60-80K-SG02HP3-EU-EM6"] },
   { id: "deye-d6080-declaration", doc_type: "certificate", product: "60-80K", title: "SUN-(60-80)K-SG02HP3-EU-EM6 — EU Declaration of Conformity", language: "en", url: "https://hqcdn.hqsmartcloud.com/deyeinverter/2026/08/13/HybridinverterEUDeclaration-SUN-60-80K-SG02HP3-EU-EM6DOC-DY260605002.pdf", asset_url: d6080_declaration.url, cover: d6080_declaration_c.url, page_count: 2, supported_models: ["SUN-60-80K-SG02HP3-EU-EM6"] },
+  // Official approved battery lists; same id per capacity so the brand view shows each file once.
+  // LV list (DY-LV48-0133) names the 3-6K, 7.6-12K, 12-18K and 14-20K series; HV list (DY-HV160-800-037) names 30-50K and 60-80K (not 8-15K US).
+  ...([["3-6K", "SUN-3-6K-SG04LP1-EU"], ["7.6-12K", "SUN-7.6-12K-SG02LP1-EU-AM3-P"], ["12-18K", "SUN-12-18K-SG01LP1-EU-AM3-P"], ["14-20K", "SUN-14-20K-SG05LP3-EU-SM2"]] as const).map(([product, model]): BrandDoc => ({ id: "deye-battery-lv", doc_type: "guide", product, title: "Deye — Approved LV Battery List (DY-LV48-0133, Dec 2026)", language: "en", url: "https://www.deyeinverter.com/deyeinverter/2026/12/04/Deye-Approved-Battery-list-DY-LV48-0133-1.pdf", asset_url: batLv.url, cover: batLvC.url, page_count: 10, supported_models: [model] })),
+  ...([["30-50K", "SUN-29.9-50K-SG01HP3-EU-BM4"], ["60-80K", "SUN-60-80K-SG02HP3-EU-EM6"]] as const).map(([product, model]): BrandDoc => ({ id: "deye-battery-hv", doc_type: "guide", product, title: "Deye — Approved HV Battery List (DY-HV160-800-037)", language: "en", url: "https://www.deyeinverter.com/deyeinverter/2026/07/10/DeyeApprovedBatterylistDY-HV160-800-037.pdf", asset_url: batHv.url, cover: batHvC.url, page_count: 5, supported_models: [model] })),
+  // Official monitoring accessories (stick loggers + Deye Cloud) fit every stocked series.
+  ...([["3-6K", "SUN-3-6K-SG04LP1-EU"], ["7.6-12K", "SUN-7.6-12K-SG02LP1-EU-AM3-P"], ["12-18K", "SUN-12-18K-SG01LP1-EU-AM3-P"], ["14-20K", "SUN-14-20K-SG05LP3-EU-SM2"], ["8-15K", "SUN-8-15K-SG01HP3-US-AM2"], ["30-50K", "SUN-29.9-50K-SG01HP3-EU-BM4"], ["60-80K", "SUN-60-80K-SG02HP3-EU-EM6"]] as const).flatMap(([product, model]) => ([
+    ["lsw5-guide", "Stick Logger LSW-5 — Quick Guide", "https://www.deyeinverter.com/deyeinverter/2025/06/24/%5Bb%5Ddatasheet_lsw-5en_250624_en.pdf", lsw5, lsw5C, 2],
+    ["lsw3-guide", "Stick Logger LSW-3-C — Quick Guide", "https://www.deyeinverter.com/deyeinverter/2025/06/24/%5Bb%5Ddatasheet_lsw-3-c_250624_en.pdf", lsw3, lsw3C, 2],
+    ["stick-datasheet", "Stick Logger (LSW-3/5/6, LSE-4W) — Datasheet 2026", "https://www.deyeinverter.com/deyeinverter/2026/06/01/BDatasheetStickLogger20260601en.pdf", stick, stickC, 2],
+    ["cloud-wifi", "Deye Cloud App — Wi-Fi Configuration Manual", "https://www.deyeinverter.com/deyeinverter/2025/12/04/DeyeCloudOperationManualforWi-FiConfiguration.pdf", cloudWifi, cloudWifiC, 11],
+  ] as const).map(([id, title, url, pdf, cover, pages]): BrandDoc => ({ id: `deye-${id}`, doc_type: "guide", product, title, language: "en", url, asset_url: pdf.url, cover: cover.url, page_count: pages, supported_models: [model] }))),
 ];
 
 export function allDeyeDocuments(
