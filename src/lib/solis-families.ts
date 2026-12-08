@@ -43,6 +43,10 @@ import s75_grid from "@/assets/brand-docs/solis/s75-grid.pdf.asset.json";
 import s75_grid_c from "@/assets/brand-docs/solis/s75-grid.webp.asset.json";
 import s75_red from "@/assets/brand-docs/solis/s75-red.pdf.asset.json";
 import s75_red_c from "@/assets/brand-docs/solis/s75-red.webp.asset.json";
+import bat from "@/assets/brand-docs/solis/battery-matching.pdf.asset.json";
+import batc from "@/assets/brand-docs/solis/battery-matching.webp.asset.json";
+import ar60 from "@/assets/brand-docs/solis/s3060-solarator-ar.pdf.asset.json";
+import ar60c from "@/assets/brand-docs/solis/s3060-solarator-ar.webp.asset.json";
 
 /** Grouping mirrors solisinverters.com: residential (LV split phase, HV three phase) vs commercial. */
 export const SOLIS_FAMILIES = [
@@ -91,6 +95,9 @@ export const SOLIS_OFFICIAL_DOCS: BrandDoc[] = [
   { id: "solis-s3060-red", doc_type: "certificate", product: "30-60K", title: "S6-EH3P(29.9-60)K-H — RED Certificate (EMC/Radio)", language: "en", url: "https://www.solisinverters.com/uploads/file/Solis_certificate_EN_IEC_61000-6-2(-4)_EN_55011_EN_62920_EN_301489_EN_62109_EN_300328_EN_50663_EN_62479_S6-EH3P(29,9-60)K-H(-H-ND)(21A)_S6-EH3P(15-35)K-H-LV(-ND)(21A)_RED_V05.pdf", asset_url: s3060_red.url, cover: s3060_red_c.url, page_count: 15, supported_models: ["S6-EH3P(29.9-60)K-H"] },
   { id: "solis-s75-grid", doc_type: "certificate", product: "75-125K", title: "S6-EH3P(75-125)K10 — Grid Certificate EN 50549", language: "en", url: "https://www.solisinverters.com/uploads/file/Solis_certificate_EN_50549-1(-10)_S6-EH3P(80-125)K10-NV-YD-H(-ND-H)_S6-EH3P(60-75)K10-LV-YD-H(-ND-H)_EUR_V01(EN).pdf", asset_url: s75_grid.url, cover: s75_grid_c.url, page_count: 10, supported_models: ["S6-EH3P(75-125)K10-NV-YD-H"] },
   { id: "solis-s75-red", doc_type: "certificate", product: "75-125K", title: "S6-EH3P(75-125)K10 — RED/EMC Certificate", language: "en", url: "https://www.solisinverters.com/uploads/file/Solis_certificate_EN_IEC_61000-6_EN_62920_EN_55011_EN_301489_EN_300328_EN_62479_EN_50663_EN_62109_EN18031_S6-EH3P(75-125)K10-NV-YD-H(-ND-H)_S6-EH3P(60-75)K10-LV-YD-H(-ND-H)_EMC.pdf", asset_url: s75_red.url, cover: s75_red_c.url, page_count: 11, supported_models: ["S6-EH3P(75-125)K10-NV-YD-H"] },
+  { id: "solis-s3060-solarator-ar", doc_type: "datasheet", product: "30-60K", title: "S6-EH3P60K-H(21A) — نشرة Solarator الرسمية (عربي، MEA)", language: "ar", url: "https://www.solisinverters.com/dataFile/402880ed98f3c895019a4e6e24b762eb", asset_url: ar60.url, cover: ar60c.url, page_count: 2, supported_models: ["S6-EH3P(29.9-60)K-H"] },
+  // One official compatibility list names every stocked series; listed once per model so each filter shows it.
+  ...([["5-8K", "S6-EH2P(5-8)K02-SV-YD-L"], ["15-20K", "S6-EH3P(15-20)K-H"], ["30-60K", "S6-EH3P(29.9-60)K-H"], ["75-125K", "S6-EH3P(75-125)K10-NV-YD-H"]] as const).map(([product, model]): BrandDoc => ({ id: `solis-battery-matching-${product}`, doc_type: "guide", product, title: "Solis — Battery Matching Compatibility List (2026)", language: "en", url: "https://cmsdata.solisinverters.com/uploads/file/Solis-Battery-Matching-GLOBAL-Pamphlet.pdf", asset_url: bat.url, cover: batc.url, page_count: 34, supported_models: [model] })),
 ];
 
 export function allSolisDocuments(
