@@ -47,6 +47,18 @@ import bat from "@/assets/brand-docs/solis/battery-matching.pdf.asset.json";
 import batc from "@/assets/brand-docs/solis/battery-matching.webp.asset.json";
 import ar60 from "@/assets/brand-docs/solis/s3060-solarator-ar.pdf.asset.json";
 import ar60c from "@/assets/brand-docs/solis/s3060-solarator-ar.webp.asset.json";
+import mon_s2wl_manual from "@/assets/brand-docs/solis/s2wl-manual.pdf.asset.json";
+import mon_s2wl_manual_c from "@/assets/brand-docs/solis/s2wl-manual.webp.asset.json";
+import mon_s2wl_flyer from "@/assets/brand-docs/solis/s2wl-flyer.pdf.asset.json";
+import mon_s2wl_flyer_c from "@/assets/brand-docs/solis/s2wl-flyer.webp.asset.json";
+import mon_s5wifi_manual from "@/assets/brand-docs/solis/s5wifi-manual.pdf.asset.json";
+import mon_s5wifi_manual_c from "@/assets/brand-docs/solis/s5wifi-manual.webp.asset.json";
+import mon_s5wifi_flyer from "@/assets/brand-docs/solis/s5wifi-flyer.pdf.asset.json";
+import mon_s5wifi_flyer_c from "@/assets/brand-docs/solis/s5wifi-flyer.webp.asset.json";
+import mon_soliscloud_quick from "@/assets/brand-docs/solis/soliscloud-quick.pdf.asset.json";
+import mon_soliscloud_quick_c from "@/assets/brand-docs/solis/soliscloud-quick.webp.asset.json";
+import mon_soliscloud_owner from "@/assets/brand-docs/solis/soliscloud-owner.pdf.asset.json";
+import mon_soliscloud_owner_c from "@/assets/brand-docs/solis/soliscloud-owner.webp.asset.json";
 
 /** Grouping mirrors solisinverters.com: residential (LV split phase, HV three phase) vs commercial. */
 export const SOLIS_FAMILIES = [
@@ -98,6 +110,15 @@ export const SOLIS_OFFICIAL_DOCS: BrandDoc[] = [
   { id: "solis-s3060-solarator-ar", doc_type: "datasheet", product: "30-60K", title: "S6-EH3P60K-H(21A) — نشرة Solarator الرسمية (عربي، MEA)", language: "ar", url: "https://www.solisinverters.com/dataFile/402880ed98f3c895019a4e6e24b762eb", asset_url: ar60.url, cover: ar60c.url, page_count: 2, supported_models: ["S6-EH3P(29.9-60)K-H"] },
   // One official compatibility list names every stocked series; listed once per model so each filter shows it.
   ...([["5-8K", "S6-EH2P(5-8)K02-SV-YD-L"], ["15-20K", "S6-EH3P(15-20)K-H"], ["30-60K", "S6-EH3P(29.9-60)K-H"], ["75-125K", "S6-EH3P(75-125)K10-NV-YD-H"]] as const).map(([product, model]): BrandDoc => ({ id: `solis-battery-matching-${product}`, doc_type: "guide", product, title: "Solis — Battery Matching Compatibility List (2026)", language: "en", url: "https://cmsdata.solisinverters.com/uploads/file/Solis-Battery-Matching-GLOBAL-Pamphlet.pdf", asset_url: bat.url, cover: batc.url, page_count: 34, supported_models: [model] })),
+  // Official monitoring accessories (dataloggers + SolisCloud) work with every stocked series.
+  ...([["5-8K", "S6-EH2P(5-8)K02-SV-YD-L"], ["15-20K", "S6-EH3P(15-20)K-H"], ["30-60K", "S6-EH3P(29.9-60)K-H"], ["75-125K", "S6-EH3P(75-125)K10-NV-YD-H"]] as const).flatMap(([product, model]) => ([
+    ["s2wl-manual", "guide", "S2-WL-ST Datalogger (WiFi/LAN) — User Manual V2.1", "Solis_Manual_S2-WL-ST_V2,1(20250616).pdf", mon_s2wl_manual, mon_s2wl_manual_c, 19],
+    ["s2wl-flyer", "guide", "S2-WL-ST Datalogger — Datasheet V4.0", "S2-WL-ST-Global-Flyer-V4,0.pdf", mon_s2wl_flyer, mon_s2wl_flyer_c, 2],
+    ["s5wifi-manual", "guide", "S5-WiFi-ST Datalogger — User Manual V1.1", "Solis_Manual_S5-WiFi-ST-4Pin_V1%2C1%2820240423%29.pdf", mon_s5wifi_manual, mon_s5wifi_manual_c, 24],
+    ["s5wifi-flyer", "guide", "S5-WiFi-ST Datalogger — Datasheet V3.9", "S5-WiFi-ST-Global-Flyer-V3,9.pdf", mon_s5wifi_flyer, mon_s5wifi_flyer_c, 2],
+    ["soliscloud-quick", "guide", "SolisCloud App — Quick Start Guide", "SolisCloud_Quick_Start_User_Guide.pdf", mon_soliscloud_quick, mon_soliscloud_quick_c, 18],
+    ["soliscloud-owner", "guide", "SolisCloud Monitoring System V3.0 — Owner Guide", "SolisCloud_Monitoring_System_V3,0_Owner(20260423).pdf", mon_soliscloud_owner, mon_soliscloud_owner_c, 48],
+  ] as const).map(([id, doc_type, title, file, pdf, cover, pages]): BrandDoc => ({ id: `solis-${id}-${product}`, doc_type, product, title, language: "en", url: `${SRC}${file}`, asset_url: pdf.url, cover: cover.url, page_count: pages, supported_models: [model] }))),
 ];
 
 export function allSolisDocuments(

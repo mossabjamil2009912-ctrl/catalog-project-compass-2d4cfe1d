@@ -18,10 +18,10 @@ describe("Solis families", () => {
     expect(solisModel("S6-EH1P(9.9-18)K03-NV-YD-L")).toBeNull();
   });
   it("gives each product its catalog plus official files", () => {
-    expect(allSolisDocuments([cat("Solis 5-8K")], "5-8K")).toHaveLength(6);
-    expect(allSolisDocuments([cat("Solis 30-60K"), cat("Solis 30-60K Manual")], "30-60K")).toHaveLength(9);
-    expect(allSolisDocuments([], "15-20K")).toHaveLength(7);
-    expect(allSolisDocuments([], "75-125K")).toHaveLength(6);
+    expect(allSolisDocuments([cat("Solis 5-8K")], "5-8K")).toHaveLength(12);
+    expect(allSolisDocuments([cat("Solis 30-60K"), cat("Solis 30-60K Manual")], "30-60K")).toHaveLength(15);
+    expect(allSolisDocuments([], "15-20K")).toHaveLength(13);
+    expect(allSolisDocuments([], "75-125K")).toHaveLength(12);
   });
 });
 
