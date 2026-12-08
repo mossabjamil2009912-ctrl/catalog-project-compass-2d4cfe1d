@@ -59,3 +59,4 @@ use the editor.
 - Share reviewed document revision deduplication and local cover fallback candidates through document-list.ts and DocumentCover; why: all brands must preserve translations and distinct variants while avoiding duplicate/replaced sheets and broken imported covers.
 - Brand views show all brand documents as large cover cards (same card as All) by default; family/model buttons only filter, and a "الكل" button resets; why: user wants every file visible at once.
 - Brand document cards are ordered by orderDocs in brand-docs.ts (datasheet → manual/guide → others → certificate) inside BrandDocList; why: one approved order for every brand.
+- Database data is backed up as CSV in backup/database (bash scripts/backup_db.sh; restore with scripts/restore_db.sh, CDN files with scripts/restore_assets.py, steps in backup/RESTORE.md); why: importing the GitHub repo into another account must restore everything.
