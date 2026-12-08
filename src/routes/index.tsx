@@ -45,8 +45,12 @@ export const catalogsQuery = queryOptions({
 });
 
 export const Route = createFileRoute("/")({
-  validateSearch: (search: Record<string, unknown>): { docView?: string } =>
-    typeof search["docView"] === "string" ? { docView: search["docView"] } : {},
+  validateSearch: (search: Record<string, unknown>): { docView?: string; brand?: string; family?: string; model?: string } => ({
+    ...(typeof search["docView"] === "string" ? { docView: search["docView"] } : {}),
+    ...(typeof search["brand"] === "string" ? { brand: search["brand"] } : {}),
+    ...(typeof search["family"] === "string" ? { family: search["family"] } : {}),
+    ...(typeof search["model"] === "string" ? { model: search["model"] } : {}),
+  }),
   head: () => ({
     meta: [
       { title: "مكتبة الكتالوجات — كل منتجاتنا في مكان واحد" },
@@ -107,13 +111,14 @@ function Index() {
   const { data } = useSuspenseQuery(catalogsQuery);
   const search = useServerFn(searchCatalogs);
   const [q, setQ] = useState("");
-  const [cat, setCat] = useState<string | null>(null);
-  const [family, setFamily] = useState<string | null>(null);
-  const [model, setModel] = useState<string | null>(null);
-  const { docView } = Route.useSearch();
+  const selection = Route.useSearch();
+  const cat = selection.brand ?? null;
+  const family = selection.family ?? null;
+  const model = selection.model ?? null;
   const navigate = Route.useNavigate();
-  const certificates = docView === "certificates";
-  const setCertificates = (value: boolean) => navigate({ search: (prev) => ({ ...prev, docView: value ? "certificates" : "documents" }), replace: true });
+  const certificates = selection.docView === "certificates";
+  const select = (brand: string | null, family: string | null, model: string | null, certificates = false) =>
+    navigate({ search: { ...(brand ? { brand } : {}), ...(family ? { family } : {}), ...(model ? { model } : {}), docView: certificates ? "certificates" : "documents" }, replace: true });
   const isPylontech = cat === "Pylontech";
   const isHithium = cat === "HiTHIUM";
   const isSolis = cat === "Solis";
@@ -233,9 +238,9 @@ function Index() {
       </div>
 
       <div className="mb-4 flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center">
-        <Chip active={!cat} onClick={() => { setCat(null); setCertificates(false); }}>{ALL_LABEL[lang]}</Chip>
+        <Chip active={!cat} onClick={() => { select(null, null, null); }}>{ALL_LABEL[lang]}</Chip>
         {BRANDS.map((b) => (
-          <Chip key={b.name} active={cat === b.name} onClick={() => { setCat(b.name); setFamily(null); setModel(null); setCertificates(false); }}>
+          <Chip key={b.name} active={cat === b.name} onClick={() => { select(b.name, null, null); }}>
             {b.name}
           </Chip>
         ))}
@@ -244,28 +249,28 @@ function Index() {
         <section className="-mt-2 mb-4 space-y-1 border-b border-border pb-3">
           {false && (
             <nav className="flex items-center justify-center gap-1 text-xs text-muted-foreground" aria-label="المسار">
-              <button onClick={() => (model ? setModel(null) : setFamily(null))} className="rounded-full border border-border px-2.5 py-1 hover:text-primary">‹ رجوع</button>
-              <button onClick={() => { setFamily(null); setModel(null); }} className="px-1 hover:text-primary">{cat}</button>
+              <button onClick={() => select(cat, model ? family : null, null)} className="rounded-full border border-border px-2.5 py-1 hover:text-primary">‹ رجوع</button>
+              <button onClick={() => { select(cat, null, null); }} className="px-1 hover:text-primary">{cat}</button>
               {!flatModels && <><span>›</span>
-              <button onClick={() => setModel(null)} className="px-1 hover:text-primary">{selectedFamily?.label}</button></>}
+              <button onClick={() => select(cat, family, null)} className="px-1 hover:text-primary">{selectedFamily?.label}</button></>}
               {model && <><span>›</span><span dir="ltr" className="font-bold text-foreground">{model}</span></>}
             </nav>
           )}
           {!flatModels && (
             <div className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center" aria-label={`عائلات ${cat}`}>
-              <Button size="sm" variant={!family && !certificates ? "default" : "outline"} className="h-7 shrink-0 rounded-full px-3 text-xs" onClick={() => { setFamily(null); setModel(null); setCertificates(false); }}>{ALL_LABEL[lang]}</Button>
-              <Button size="sm" variant={certificates ? "default" : "outline"} className="h-7 shrink-0 rounded-full px-3 text-xs" onClick={() => { setFamily(null); setModel(null); setCertificates(true); }}>{CERTIFICATES_LABEL[lang]}</Button>
+              <Button size="sm" variant={!family && !certificates ? "default" : "outline"} className="h-7 shrink-0 rounded-full px-3 text-xs" onClick={() => { select(cat, null, null); }}>{ALL_LABEL[lang]}</Button>
+              <Button size="sm" variant={certificates ? "default" : "outline"} className="h-7 shrink-0 rounded-full px-3 text-xs" onClick={() => { select(cat, null, null, true); }}>{CERTIFICATES_LABEL[lang]}</Button>
               {families.map((f) => (
-                <Button key={f.id} size="sm" variant={family === f.id ? "default" : "outline"} className="h-7 shrink-0 rounded-full px-3 text-xs" onClick={() => { setFamily(family === f.id ? null : f.id); setModel(null); setCertificates(false); }}>{f.label}</Button>
+                <Button key={f.id} size="sm" variant={family === f.id ? "default" : "outline"} className="h-7 shrink-0 rounded-full px-3 text-xs" onClick={() => { select(cat, family === f.id ? null : f.id, null); }}>{f.label}</Button>
               ))}
             </div>
           )}
           {selectedFamily && (
             <div dir="ltr" className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center" aria-label={`موديلات ${cat}`}>
-              {flatModels && <><Button size="sm" variant={!model && !certificates ? "default" : "outline"} className="h-6 shrink-0 rounded-full px-2.5 text-[11px]" onClick={() => { setModel(null); setCertificates(false); }}>{ALL_LABEL[lang]}</Button>
-              <Button size="sm" variant={certificates ? "default" : "outline"} className="h-6 shrink-0 rounded-full px-2.5 text-[11px]" onClick={() => { setModel(null); setCertificates(true); }}>{CERTIFICATES_LABEL[lang]}</Button></>}
+              {flatModels && <><Button size="sm" variant={!model && !certificates ? "default" : "outline"} className="h-6 shrink-0 rounded-full px-2.5 text-[11px]" onClick={() => { select(cat, family, null); }}>{ALL_LABEL[lang]}</Button>
+              <Button size="sm" variant={certificates ? "default" : "outline"} className="h-6 shrink-0 rounded-full px-2.5 text-[11px]" onClick={() => { select(cat, null, null, true); }}>{CERTIFICATES_LABEL[lang]}</Button></>}
               {selectedFamily.models.map((m) => (
-                <Button key={m} size="sm" variant={model === m ? "default" : "outline"} className="h-6 shrink-0 rounded-full px-2.5 text-[11px]" onClick={() => { setModel(model === m ? null : m); setCertificates(false); }}>{m}</Button>
+                <Button key={m} size="sm" variant={model === m ? "default" : "outline"} className="h-6 shrink-0 rounded-full px-2.5 text-[11px]" onClick={() => { select(cat, family, model === m ? null : m); }}>{m}</Button>
               ))}
             </div>
           )}
