@@ -48,6 +48,28 @@ export function AssistantWidget({ embedded = false }: { embedded?: boolean }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const srRef = useRef<{ stop: () => void } | null>(null);
+  const fabRef = useRef<HTMLButtonElement>(null);
+
+  // Keep the closed launcher above the visible edge when mobile browser bars move.
+  useEffect(() => {
+    if (open || embedded) return;
+    const viewport = window.visualViewport;
+    const update = () => {
+      const obscured = viewport
+        ? Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop)
+        : 0;
+      fabRef.current?.style.setProperty("--assistant-obscured-bottom", `${obscured}px`);
+    };
+    update();
+    viewport?.addEventListener("resize", update);
+    viewport?.addEventListener("scroll", update);
+    window.addEventListener("resize", update);
+    return () => {
+      viewport?.removeEventListener("resize", update);
+      viewport?.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [open, embedded]);
 
   function stopAudio() {
     audioRef.current?.pause();
@@ -215,9 +237,10 @@ export function AssistantWidget({ embedded = false }: { embedded?: boolean }) {
     <>
       {!open && (
         <button
+          ref={fabRef}
           onClick={() => setOpen(true)}
           aria-label="المساعد الذكي"
-          className="assistant-fab fixed bottom-5 left-5 z-50 flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border-[3px] border-foreground bg-white p-1.5 shadow-glow ring-2 ring-foreground/50 ring-offset-2 ring-offset-background transition-transform hover:scale-105"
+          className="assistant-fab fixed left-5 z-50 flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border-[3px] border-foreground bg-white p-1.5 shadow-glow ring-2 ring-foreground/50 ring-offset-2 ring-offset-background transition-transform hover:scale-105"
         >
           <img src={mark.url} alt="ACTES" className="h-full w-full object-contain" />
         </button>

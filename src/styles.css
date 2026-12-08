@@ -112,6 +112,14 @@
   }
 }
 
+.assistant-fab {
+  bottom: calc(28px + max(env(safe-area-inset-bottom, 0px), var(--assistant-obscured-bottom, 0px)));
+}
+@media (min-width: 640px) {
+  .assistant-fab {
+    bottom: calc(20px + max(env(safe-area-inset-bottom, 0px), var(--assistant-obscured-bottom, 0px)));
+  }
+}
 body[data-viewer="open"] .assistant-fab { display: none; }
 
 @keyframes viewer-fade-in { from { opacity: 0; } to { opacity: 1; } }
