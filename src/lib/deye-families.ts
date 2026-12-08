@@ -54,11 +54,17 @@ import stickC from "@/assets/brand-docs/deye/stick-datasheet.webp.asset.json";
 import cloudWifi from "@/assets/brand-docs/deye/cloud-wifi.pdf.asset.json";
 import cloudWifiC from "@/assets/brand-docs/deye/cloud-wifi.webp.asset.json";
 
-/** Two phase bars (user request): single phase LV, then all three phase LV/HV/C&I series. */
+/** Two phase bars (user request): single phase LV, then all three phase LV/HV/C&I series.
+ * Labels follow the selected catalog language: Arabic by default, English when "en" is active. */
 export const DEYE_FAMILIES = [
-  { id: "single", label: "سنجل فاز", description: "Single phase", models: ["3-6K", "7.6-12K", "12-18K"] },
-  { id: "three", label: "ثري فاز", description: "Three phase", models: ["14-20K", "8-15K", "30-50K", "60-80K"] },
+  { id: "single", label: "سنجل فاز", label_en: "Single Phase", description: "Single phase", models: ["3-6K", "7.6-12K", "12-18K"] },
+  { id: "three", label: "ثري فاز", label_en: "Three Phase", description: "Three phase", models: ["14-20K", "8-15K", "30-50K", "60-80K"] },
 ] as const;
+
+/** Family bar labels in the active catalog language (Arabic <-> English toggle). */
+export function deyeFamilies(lang: "ar" | "en") {
+  return DEYE_FAMILIES.map((f) => ({ ...f, label: lang === "en" ? f.label_en : f.label }));
+}
 
 export type DeyeModel = (typeof DEYE_FAMILIES)[number]["models"][number];
 

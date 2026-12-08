@@ -1,11 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { allDeyeDocuments, DEYE_FAMILIES, deyeModel } from "@/lib/deye-families";
+import { allDeyeDocuments, DEYE_FAMILIES, deyeFamilies, deyeModel } from "@/lib/deye-families";
 
 const cat = (title: string) => ({ id: title, title, keywords: "", language: "en", url: "", cover: null });
 
 describe("Deye families", () => {
   it("mirrors the official single phase / three phase LV / HV split", () => {
     expect(DEYE_FAMILIES.map((f) => f.id)).toEqual(["single", "three"]);
+  });
+  it("shows the phase bar in the selected catalog language", () => {
+    expect(deyeFamilies("ar").map((f) => f.label)).toEqual(["سنجل فاز", "ثري فاز"]);
+    expect(deyeFamilies("en").map((f) => f.label)).toEqual(["Single Phase", "Three Phase"]);
   });
   it("matches catalog titles exactly", () => {
     expect(deyeModel("Deye 3-6K")).toBe("3-6K");
