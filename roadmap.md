@@ -1,0 +1,34 @@
+# Roadmap
+- [x] HiTHIUM: drop family bar; Deye: single/three phase bar
+- [x] Remove main manual/storage buttons; audit all product document lists, repair cover fallbacks, and remove confirmed/replaced duplicate specifications without hiding distinct variants or translations; 67 product/language selections and 245 covers verified, 97 tests passed, Deye/A300/Suntech manuals opened.
+- [x] Audit official Pylontech documents for all stocked models, restore 42 PDFs/covers, associate verified shared files, and show named product documents without type tabs; 13-model mobile/desktop browsing and PDF viewing verified
+- [x] Group stocked Pylontech products into five families, with model-specific catalogs and documents; 21 tests and mobile/desktop family selection + PDF viewing verified
+- [x] Prepare embedded mode: remove stale app-shell worker, bypass snapshots/PDF caches, refresh queries, normalize response cookies, test and prepare publication
+- [x] Repair bulk offline saving and report unavailable PDFs
+- [ ] Restore three missing manuals (requires original PDFs: A300-HY Manual, ReefMagic, Suntech Module Manual)
+- [x] Standalone Android APK with all catalogs bundled (offline)
+- [x] App auto-updates (loads live site + refreshes content) when internet is available
+- [x] Reconnect GitHub API in the new workspace
+- [x] Finish assistant summaries for 26 catalogs
+- [x] Replace the two incorrect Suntech panel covers and verify catalog opening
+- [x] Add a small language toggle button next to the settings gear (Arabic only / English only)
+- [x] Correct Li Power and HiTHIUM tab matching and verify all catalogs appear
+- [x] Restrict operation manuals to User Manual and verify all other tabs exclude them
+- [x] Make the language button switch only between Arabic and English (no "all" state)
+- [x] Update matching Deye datasheets from the official site, refresh covers and search, and report replacements
+- [x] Connect GitHub API in the new workspace
+- [x] Verify HiTHIUM replacements match existing models and refresh eligible files and covers
+- [x] Repair unreadable HiTHIUM catalog/manual text and refresh assistant indexing
+- [x] Correct English HiTHIUM titles and verify catalog viewing
+- [x] Verify matching Suntech sheets, update eligible English files and titles
+- [x] Repair Arabic panel search text and refresh assistant indexing
+- [x] Add the official Suntech global manual exclusively to User Manual and verify viewing
+- [x] Connect GitHub API in the new workspace
+- [ ] Li Power: build summaries for 3 catalogs once AI credits are available
+- [x] Remove PowerCube from titles and shrink card title font two steps
+- [x] Pylontech brand sub-buttons with all 296 official documents (English first)
+- [ ] Let the assistant search/send the official Pylontech documents and include them in offline saving
+- [ ] Repeat official document buttons for Deye, Solis, HiTHIUM, Li Power, Suntech
+
+- [x] Add four verified missing Pylontech manuals and classify three existing full manuals; seven saved PDFs and offline A300 viewing verified
+- [ ] Complete remaining stocked-product full manuals: L260-HY (not OMNI), M1D full operation manual, RV12100CH, RV12200, RV12314 (blocked on verified exact-model manufacturer PDFs; M1D product instructions are available, and the reviewed M5 manual now covers M5A-64)

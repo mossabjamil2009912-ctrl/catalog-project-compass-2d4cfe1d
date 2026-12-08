@@ -1,0 +1,1 @@
+COMMENT ON TABLE public.catalogs IS 'Product catalogs (imported)';
