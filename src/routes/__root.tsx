@@ -88,7 +88,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "كل كتالوجات منتجاتنا في مكان واحد مع مساعد ذكي." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "theme-color", content: "#1f1f22" },
+      { name: "theme-color", content: "#f7f7f5" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
