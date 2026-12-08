@@ -33,3 +33,5 @@
 - [x] Add four verified missing Pylontech manuals and classify three existing full manuals; seven saved PDFs and offline A300 viewing verified
 - [ ] Complete remaining stocked-product full manuals: L260-HY (not OMNI), M1D full operation manual, RV12100CH, RV12200, RV12314 (blocked on verified exact-model manufacturer PDFs; M1D product instructions are available, and the reviewed M5 manual now covers M5A-64)
 - [x] Change app background from black to a clean light (ivory) theme
+- [ ] Replace app logo with the official ACTES wordmark and derive the favicon from it
+- [ ] Reconnect GitHub API in this workspace
