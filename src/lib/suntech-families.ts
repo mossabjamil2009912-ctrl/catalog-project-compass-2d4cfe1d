@@ -10,7 +10,7 @@ const SUNTECH_WARRANTY = { title: "Suntech Limited Warranty for PV Modules — 2
 
 /** Suntech TOPCon panels, listed directly by power range (no family bar). */
 export const SUNTECH_FAMILIES = [
-  { id: "all", label: "ألواح سنتك", description: "N-Type TOPCon bifacial", models: ["580-600W", "700-735W"] },
+  { id: "all", label: "ألواح سنتك", description: "N-Type TOPCon bifacial", models: ["580-600W", "700-745W"] },
 ] as const;
 
 export type SuntechModel = (typeof SUNTECH_FAMILIES)[number]["models"][number];
@@ -19,9 +19,9 @@ export type SuntechModel = (typeof SUNTECH_FAMILIES)[number]["models"][number];
 export function suntechModels(c: { title: string; keywords: string }): SuntechModel[] {
   const t = c.title.toUpperCase();
   const k = `${c.title} ${c.keywords}`.toUpperCase();
-  if (/MANUAL|دليل/.test(t)) return /C72/.test(k) && /D66/.test(k) ? ["580-600W", "700-735W"] : [];
+  if (/MANUAL|دليل/.test(t)) return /C72/.test(k) && /D66/.test(k) ? ["580-600W", "700-745W"] : [];
   if (/580-600W|C72/.test(t) || (!/D66/.test(k) && /C72/.test(k))) return ["580-600W"];
-  if (/70\d-7\d\dW|71\d-7\d\dW|D66/.test(t) || /D66/.test(k)) return ["700-735W"];
+  if (/70\d-7\d\dW|71\d-7\d\dW|D66/.test(t) || /D66/.test(k)) return ["700-745W"];
   return [];
 }
 

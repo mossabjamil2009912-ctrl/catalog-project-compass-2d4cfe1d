@@ -39,7 +39,7 @@ describe("reviewed product document lists", () => {
     const c = catalog("دليل بايلونتك M5A-180", "ar");
     expect(allPylontechDocuments(manifest, [c], "M5A-180").filter((d) => d.language === "ar" && d.doc_type === "manual").map((d) => d.id)).toEqual([c.id]);
   });
-  it.each(["580-600W", "700-735W"] as const)("keeps exactly one shared Suntech installation manual in %s", (model) => {
+  it.each(["580-600W", "700-745W"] as const)("keeps exactly one shared Suntech installation manual in %s", (model) => {
     const docs = allSuntechDocuments([], model);
     expect(docs.filter((d) => d.doc_type === "manual").map((d) => d.id)).toEqual(["20185a76-07b9-4cb9-aef0-4cd1bc8c0f04"]);
   });

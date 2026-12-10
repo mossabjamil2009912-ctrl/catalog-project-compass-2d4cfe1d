@@ -32,8 +32,8 @@ import pylPdf3 from "@/assets/pylontech/uf5000-residential-spec-2025-09.pdf.asse
 import pylCover3 from "@/assets/pylontech/uf5000-residential-spec-2025-09.jpg.asset.json";
 import hithiumPdf from "@/assets/hithium/heroee16-official-2026.pdf.asset.json";
 import hithiumCover from "@/assets/hithium/heroee16-official-2026.jpg.asset.json";
-import suntechPdf from "@/assets/suntech/d66-715-735w.pdf.asset.json";
-import suntechCover from "@/assets/suntech/d66-715-735w.jpg.asset.json";
+import suntechPdf from "@/assets/suntech/d66-715-745w.pdf.asset.json";
+import suntechCover from "@/assets/suntech/d66-715-745w.jpg.asset.json";
 import suntechManualPdf from "@/assets/suntech/repaired/global-installation-manual-2026.pdf.asset.json";
 import suntechManualCover from "@/assets/suntech/global-installation-manual-2026.jpg.asset.json";
 

@@ -47,8 +47,8 @@ describe("verified HiTHIUM replacement", () => {
   });
 });
 describe("verified Suntech updates", () => {
-  it("updates the English D66 sheet to 715-735W without replacing Arabic sheets or C72", () => {
-    expect(updatedCatalogAssets["ac6af250-c20a-4f85-9227-1d3aa452a4d7"]?.file).toContain("d66-715-735w.pdf");
+  it("updates the English D66 sheet to 715-745W without replacing Arabic sheets or C72", () => {
+    expect(updatedCatalogAssets["ac6af250-c20a-4f85-9227-1d3aa452a4d7"]?.file).toContain("d66-715-745w.pdf");
     for (const id of ["d08b733e-22a8-4fa6-8315-b60ec81b7cf0", "eb69fa0e-d262-4d51-999e-f95225598498", "a6f2a2f1-0870-4c01-b52a-3db11d22251b"]) {
       expect(updatedCatalogAssets[id]).toBeUndefined();
     }
