@@ -21,7 +21,13 @@ export const Route = createFileRoute("/api/public/library-export")({
         if (e1 || e2) return Response.json({ error: "unavailable" }, { status: 503, headers });
         const url = new URL(request.url);
         const origin = `https://${url.host}`;
-        const body = await buildLibraryExport(origin, cats ?? [], rows ?? [], (p) => supabase.storage.from("catalogs").getPublicUrl(p).data.publicUrl);
+        const paths = (rows ?? []).map((r) => r.file_path).filter((p) => !p.startsWith("/"));
+        const stored = new Set<string>();
+        if (paths.length) {
+          const { data } = await supabase.storage.from("catalogs").list("", { limit: 1000 });
+          data?.forEach((o) => stored.add(o.name));
+        }
+        const body = await buildLibraryExport(origin, cats ?? [], rows ?? [], (p) => (stored.has(p) ? supabase.storage.from("catalogs").getPublicUrl(p).data.publicUrl : null));
         return Response.json(body, { headers });
       },
     },

@@ -24,14 +24,17 @@ export const absolute = (origin: string, url: string | null | undefined) =>
 type Row = { id: string; title: string; description: string; keywords: string; category_id: string | null; language: string; page_count: number; created_at: string; file_path: string; cover_path: string | null };
 type Cat = { id: string; name: string; created_at?: string };
 
-export async function buildLibraryExport(origin: string, categories: Cat[], rows: Row[], publicStorageUrl: (p: string) => string) {
+export async function buildLibraryExport(origin: string, categories: Cat[], rows: Row[], publicStorageUrl: (p: string) => string | null) {
+  // Stored-path rows are served only when the file exists in public storage.
   const fileOf = (p: string) => (p.startsWith("/") ? absolute(origin, p) : publicStorageUrl(p));
+  const brandCopy = new Map((pylontechDocs as BrandDoc[]).filter((d) => d.catalog_id && d.asset_url).map((d) => [d.catalog_id!, d.asset_url!]));
   const catalogs = rows.map((r) => ({
     id: r.id, title: r.title, description: r.description, keywords: r.keywords, category_id: r.category_id,
     language: r.language, page_count: r.page_count, created_at: r.created_at,
-    file_url: absolute(origin, updatedCatalogAssets[r.id]?.file) ?? fileOf(r.file_path),
+    file_url: absolute(origin, updatedCatalogAssets[r.id]?.file ?? brandCopy.get(r.id)) ?? fileOf(r.file_path),
     cover_url: absolute(origin, updatedCatalogAssets[r.id]?.cover) ?? (r.cover_path ? fileOf(r.cover_path) : absolute(origin, `/catalogs/thumbs/${r.id}.webp`)),
   }));
+  const available = catalogs.filter((c) => !!c.file_url);
   const brands: [string, BrandDoc[]][] = [
     ["Pylontech", reviewedManualsOnly(pylontechDocs as BrandDoc[])],
     ["Solis", SOLIS_OFFICIAL_DOCS], ["Deye", DEYE_OFFICIAL_DOCS],
@@ -64,6 +67,6 @@ export async function buildLibraryExport(origin: string, categories: Cat[], rows
   return {
     generated_at: new Date().toISOString(),
     categories: categories.map((c) => ({ id: c.id, name: c.name, created_at: c.created_at ?? null })),
-    catalogs, documents,
+    catalogs: available, documents,
   };
 }
