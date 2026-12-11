@@ -15,6 +15,7 @@ import { Route as CatalogIdRouteImport } from './routes/catalog.$id'
 import { Route as EmbedAssistantRouteImport } from './routes/embed/assistant'
 import { Route as ApiPublicAssistantRouteImport } from './routes/api/public/assistant'
 import { Route as ApiPublicAssistantStreamRouteImport } from './routes/api/public/assistant-stream'
+import { Route as ApiPublicLibraryExportRouteImport } from './routes/api/public/library-export'
 import { Route as ApiPublicSpeakRouteImport } from './routes/api/public/speak'
 import { Route as ApiPublicTranscribeRouteImport } from './routes/api/public/transcribe'
 import { Route as ApiPublicDownloadNameRouteImport } from './routes/api/public/download/$name'
@@ -51,6 +52,11 @@ const ApiPublicAssistantStreamRoute =
     path: '/api/public/assistant-stream',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicLibraryExportRoute = ApiPublicLibraryExportRouteImport.update({
+  id: '/api/public/library-export',
+  path: '/api/public/library-export',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicSpeakRoute = ApiPublicSpeakRouteImport.update({
   id: '/api/public/speak',
   path: '/api/public/speak',
@@ -79,6 +85,7 @@ export interface FileRoutesByFullPath {
   '/embed/assistant': typeof EmbedAssistantRoute
   '/api/public/assistant': typeof ApiPublicAssistantRoute
   '/api/public/assistant-stream': typeof ApiPublicAssistantStreamRoute
+  '/api/public/library-export': typeof ApiPublicLibraryExportRoute
   '/api/public/speak': typeof ApiPublicSpeakRoute
   '/api/public/transcribe': typeof ApiPublicTranscribeRoute
   '/api/public/download/$name': typeof ApiPublicDownloadNameRoute
@@ -91,6 +98,7 @@ export interface FileRoutesByTo {
   '/embed/assistant': typeof EmbedAssistantRoute
   '/api/public/assistant': typeof ApiPublicAssistantRoute
   '/api/public/assistant-stream': typeof ApiPublicAssistantStreamRoute
+  '/api/public/library-export': typeof ApiPublicLibraryExportRoute
   '/api/public/speak': typeof ApiPublicSpeakRoute
   '/api/public/transcribe': typeof ApiPublicTranscribeRoute
   '/api/public/download/$name': typeof ApiPublicDownloadNameRoute
@@ -104,6 +112,7 @@ export interface FileRoutesById {
   '/embed/assistant': typeof EmbedAssistantRoute
   '/api/public/assistant': typeof ApiPublicAssistantRoute
   '/api/public/assistant-stream': typeof ApiPublicAssistantStreamRoute
+  '/api/public/library-export': typeof ApiPublicLibraryExportRoute
   '/api/public/speak': typeof ApiPublicSpeakRoute
   '/api/public/transcribe': typeof ApiPublicTranscribeRoute
   '/api/public/download/$name': typeof ApiPublicDownloadNameRoute
@@ -118,6 +127,7 @@ export interface FileRouteTypes {
     | '/embed/assistant'
     | '/api/public/assistant'
     | '/api/public/assistant-stream'
+    | '/api/public/library-export'
     | '/api/public/speak'
     | '/api/public/transcribe'
     | '/api/public/download/$name'
@@ -130,6 +140,7 @@ export interface FileRouteTypes {
     | '/embed/assistant'
     | '/api/public/assistant'
     | '/api/public/assistant-stream'
+    | '/api/public/library-export'
     | '/api/public/speak'
     | '/api/public/transcribe'
     | '/api/public/download/$name'
@@ -142,6 +153,7 @@ export interface FileRouteTypes {
     | '/embed/assistant'
     | '/api/public/assistant'
     | '/api/public/assistant-stream'
+    | '/api/public/library-export'
     | '/api/public/speak'
     | '/api/public/transcribe'
     | '/api/public/download/$name'
@@ -155,6 +167,7 @@ export interface RootRouteChildren {
   EmbedAssistantRoute: typeof EmbedAssistantRoute
   ApiPublicAssistantRoute: typeof ApiPublicAssistantRoute
   ApiPublicAssistantStreamRoute: typeof ApiPublicAssistantStreamRoute
+  ApiPublicLibraryExportRoute: typeof ApiPublicLibraryExportRoute
   ApiPublicSpeakRoute: typeof ApiPublicSpeakRoute
   ApiPublicTranscribeRoute: typeof ApiPublicTranscribeRoute
   ApiPublicDownloadNameRoute: typeof ApiPublicDownloadNameRoute
@@ -205,6 +218,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAssistantStreamRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/library-export': {
+      id: '/api/public/library-export'
+      path: '/api/public/library-export'
+      fullPath: '/api/public/library-export'
+      preLoaderRoute: typeof ApiPublicLibraryExportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/speak': {
       id: '/api/public/speak'
       path: '/api/public/speak'
@@ -243,6 +263,7 @@ const rootRouteChildren: RootRouteChildren = {
   EmbedAssistantRoute: EmbedAssistantRoute,
   ApiPublicAssistantRoute: ApiPublicAssistantRoute,
   ApiPublicAssistantStreamRoute: ApiPublicAssistantStreamRoute,
+  ApiPublicLibraryExportRoute: ApiPublicLibraryExportRoute,
   ApiPublicSpeakRoute: ApiPublicSpeakRoute,
   ApiPublicTranscribeRoute: ApiPublicTranscribeRoute,
   ApiPublicDownloadNameRoute: ApiPublicDownloadNameRoute,

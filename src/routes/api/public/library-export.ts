@@ -1,0 +1,29 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+const headers = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, OPTIONS",
+  "Cache-Control": "public, max-age=300",
+};
+
+// Public, read-only index of published product files. Uses only the public client; no private data.
+export const Route = createFileRoute("/api/public/library-export")({
+  server: {
+    handlers: {
+      OPTIONS: async () => new Response(null, { headers }),
+      GET: async ({ request }) => {
+        const { supabase } = await import("@/integrations/supabase/client");
+        const { buildLibraryExport } = await import("@/lib/library-export.server");
+        const [{ data: cats, error: e1 }, { data: rows, error: e2 }] = await Promise.all([
+          supabase.from("categories").select("id,name,created_at").order("name"),
+          supabase.from("catalogs").select("id,title,description,keywords,category_id,language,page_count,created_at,file_path,cover_path").order("created_at", { ascending: false }),
+        ]);
+        if (e1 || e2) return Response.json({ error: "unavailable" }, { status: 503, headers });
+        const url = new URL(request.url);
+        const origin = `https://${url.host}`;
+        const body = await buildLibraryExport(origin, cats ?? [], rows ?? [], (p) => supabase.storage.from("catalogs").getPublicUrl(p).data.publicUrl);
+        return Response.json(body, { headers });
+      },
+    },
+  },
+});
