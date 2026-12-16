@@ -16,6 +16,7 @@ import { Route as EmbedAssistantRouteImport } from './routes/embed/assistant'
 import { Route as ApiPublicAssistantRouteImport } from './routes/api/public/assistant'
 import { Route as ApiPublicAssistantStreamRouteImport } from './routes/api/public/assistant-stream'
 import { Route as ApiPublicLibraryExportRouteImport } from './routes/api/public/library-export'
+import { Route as ApiPublicLibrarySpecsExportRouteImport } from './routes/api/public/library-specs-export'
 import { Route as ApiPublicSpeakRouteImport } from './routes/api/public/speak'
 import { Route as ApiPublicTranscribeRouteImport } from './routes/api/public/transcribe'
 import { Route as ApiPublicDownloadNameRouteImport } from './routes/api/public/download/$name'
@@ -57,6 +58,12 @@ const ApiPublicLibraryExportRoute = ApiPublicLibraryExportRouteImport.update({
   path: '/api/public/library-export',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicLibrarySpecsExportRoute =
+  ApiPublicLibrarySpecsExportRouteImport.update({
+    id: '/api/public/library-specs-export',
+    path: '/api/public/library-specs-export',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicSpeakRoute = ApiPublicSpeakRouteImport.update({
   id: '/api/public/speak',
   path: '/api/public/speak',
@@ -86,6 +93,7 @@ export interface FileRoutesByFullPath {
   '/api/public/assistant': typeof ApiPublicAssistantRoute
   '/api/public/assistant-stream': typeof ApiPublicAssistantStreamRoute
   '/api/public/library-export': typeof ApiPublicLibraryExportRoute
+  '/api/public/library-specs-export': typeof ApiPublicLibrarySpecsExportRoute
   '/api/public/speak': typeof ApiPublicSpeakRoute
   '/api/public/transcribe': typeof ApiPublicTranscribeRoute
   '/api/public/download/$name': typeof ApiPublicDownloadNameRoute
@@ -99,6 +107,7 @@ export interface FileRoutesByTo {
   '/api/public/assistant': typeof ApiPublicAssistantRoute
   '/api/public/assistant-stream': typeof ApiPublicAssistantStreamRoute
   '/api/public/library-export': typeof ApiPublicLibraryExportRoute
+  '/api/public/library-specs-export': typeof ApiPublicLibrarySpecsExportRoute
   '/api/public/speak': typeof ApiPublicSpeakRoute
   '/api/public/transcribe': typeof ApiPublicTranscribeRoute
   '/api/public/download/$name': typeof ApiPublicDownloadNameRoute
@@ -113,6 +122,7 @@ export interface FileRoutesById {
   '/api/public/assistant': typeof ApiPublicAssistantRoute
   '/api/public/assistant-stream': typeof ApiPublicAssistantStreamRoute
   '/api/public/library-export': typeof ApiPublicLibraryExportRoute
+  '/api/public/library-specs-export': typeof ApiPublicLibrarySpecsExportRoute
   '/api/public/speak': typeof ApiPublicSpeakRoute
   '/api/public/transcribe': typeof ApiPublicTranscribeRoute
   '/api/public/download/$name': typeof ApiPublicDownloadNameRoute
@@ -128,6 +138,7 @@ export interface FileRouteTypes {
     | '/api/public/assistant'
     | '/api/public/assistant-stream'
     | '/api/public/library-export'
+    | '/api/public/library-specs-export'
     | '/api/public/speak'
     | '/api/public/transcribe'
     | '/api/public/download/$name'
@@ -141,6 +152,7 @@ export interface FileRouteTypes {
     | '/api/public/assistant'
     | '/api/public/assistant-stream'
     | '/api/public/library-export'
+    | '/api/public/library-specs-export'
     | '/api/public/speak'
     | '/api/public/transcribe'
     | '/api/public/download/$name'
@@ -154,6 +166,7 @@ export interface FileRouteTypes {
     | '/api/public/assistant'
     | '/api/public/assistant-stream'
     | '/api/public/library-export'
+    | '/api/public/library-specs-export'
     | '/api/public/speak'
     | '/api/public/transcribe'
     | '/api/public/download/$name'
@@ -168,6 +181,7 @@ export interface RootRouteChildren {
   ApiPublicAssistantRoute: typeof ApiPublicAssistantRoute
   ApiPublicAssistantStreamRoute: typeof ApiPublicAssistantStreamRoute
   ApiPublicLibraryExportRoute: typeof ApiPublicLibraryExportRoute
+  ApiPublicLibrarySpecsExportRoute: typeof ApiPublicLibrarySpecsExportRoute
   ApiPublicSpeakRoute: typeof ApiPublicSpeakRoute
   ApiPublicTranscribeRoute: typeof ApiPublicTranscribeRoute
   ApiPublicDownloadNameRoute: typeof ApiPublicDownloadNameRoute
@@ -225,6 +239,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicLibraryExportRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/library-specs-export': {
+      id: '/api/public/library-specs-export'
+      path: '/api/public/library-specs-export'
+      fullPath: '/api/public/library-specs-export'
+      preLoaderRoute: typeof ApiPublicLibrarySpecsExportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/speak': {
       id: '/api/public/speak'
       path: '/api/public/speak'
@@ -264,6 +285,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAssistantRoute: ApiPublicAssistantRoute,
   ApiPublicAssistantStreamRoute: ApiPublicAssistantStreamRoute,
   ApiPublicLibraryExportRoute: ApiPublicLibraryExportRoute,
+  ApiPublicLibrarySpecsExportRoute: ApiPublicLibrarySpecsExportRoute,
   ApiPublicSpeakRoute: ApiPublicSpeakRoute,
   ApiPublicTranscribeRoute: ApiPublicTranscribeRoute,
   ApiPublicDownloadNameRoute: ApiPublicDownloadNameRoute,

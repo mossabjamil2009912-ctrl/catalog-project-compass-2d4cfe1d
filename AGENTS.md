@@ -63,3 +63,4 @@ use the editor.
 - Keep reviewed Solis video associations in solis-videos.ts; insert cards before certificates and load players only when opened, so unrelated series cannot masquerade as exact-model installation instructions.
 - Archive CDN bytes in checksummed Git-sized parts under backup/assets; restore and rewrite literal asset URLs before inserting catalog rows, so imports do not depend on the original account.
 - Full Cloud data snapshots come from the product Export data control; label older CSV snapshots explicitly and never claim Git import restores live data or secrets automatically.
+- Public library specs use session-free anonymous reads and safe field projections; attach profiles only by exact catalog_id, flag unverified replacement revisions and paginate PDF text, so external assistants never inherit private sessions or neighboring-model numbers.

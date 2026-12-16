@@ -1,0 +1,3 @@
+CREATE POLICY "public read indexed catalog profiles" ON public.catalog_profiles FOR SELECT TO anon USING (EXISTS (SELECT 1 FROM public.catalogs c WHERE c.id = catalog_profiles.catalog_id));
+CREATE POLICY "public read indexed catalog pages" ON public.catalog_chunks FOR SELECT TO anon USING (EXISTS (SELECT 1 FROM public.catalogs c WHERE c.id = catalog_chunks.catalog_id));
+CREATE INDEX IF NOT EXISTS catalog_chunks_export_order_idx ON public.catalog_chunks (catalog_id, id);
