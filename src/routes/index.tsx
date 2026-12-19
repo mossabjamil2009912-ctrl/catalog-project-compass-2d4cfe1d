@@ -19,6 +19,8 @@ import { BrandDocList, brandDocsQuery } from "@/components/BrandDocs";
 import { brandViewDocs } from "@/lib/brand-docs";
 import { Button } from "@/components/ui/button";
 import { DocumentCover } from "@/components/DocumentCover";
+import { AddFiles } from "@/components/AddFiles";
+import { uploadedScope, uploadedDocuments } from "@/lib/catalog-upload";
 import { documentCoverSources } from "@/lib/document-list";
 import { allPylontechDocuments, PYLONTECH_FAMILIES, type PylontechModel } from "@/lib/pylontech-families";
 import { allSolisDocuments, SOLIS_FAMILIES, type SolisModel } from "@/lib/solis-families";
@@ -127,7 +129,7 @@ function Index() {
   const isLipower = cat === "Li Power";
   const isSuntech = cat === "Suntech";
   const docsBrand = isPylontech || isHithium || isSolis || isDeye || isLipower || isSuntech;
-  const langCatalogs = useMemo(() => filterByLang(data.catalogs, lang).map((c) => ({ ...c, url: updatedCatalogAssets[c.id]?.file ?? `/catalogs/${c.id}.pdf`, cover: coverSource(c) })), [data.catalogs, lang]);
+  const langCatalogs = useMemo(() => filterByLang(data.catalogs, lang).filter((c) => !uploadedScope(c.keywords)).map((c) => ({ ...c, url: updatedCatalogAssets[c.id]?.file ?? c.file_url ?? `/catalogs/${c.id}.pdf`, cover: coverSource(c) })), [data.catalogs, lang]);
   // HiTHIUM shows only families/models that have documents in the selected language.
   const families: readonly { id: string; label: string; models: readonly string[] }[] = isSuntech
     ? SUNTECH_FAMILIES.map((f) => ({ ...f, models: f.models.filter((m) => allSuntechDocuments(langCatalogs, m).length > 0) })).filter((f) => f.models.length)
@@ -154,9 +156,10 @@ function Index() {
     if (!docsBrand) return [];
     const ms = certificates || dataloggers ? families.flatMap((f) => f.models) : model ? [model] : selectedFamily ? selectedFamily.models : families.flatMap((f) => f.models);
     const seen = new Set<string>();
-    return ms.flatMap((m) => docsFor(m)).filter((d) => !seen.has(d.id) && !!seen.add(d.id));
+    const additions = uploadedDocuments(filterByLang(data.catalogs, lang), { brand: cat, family, model }, selectedFamily?.models ?? []);
+    return [...ms.flatMap((m) => docsFor(m)), ...additions].filter((d) => !seen.has(d.id) && !!seen.add(d.id));
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [brandDocs, model, family, cat, langCatalogs, certificates, dataloggers]);
+  }, [brandDocs, model, family, cat, langCatalogs, certificates, dataloggers, data.catalogs, lang]);
   const visibleDocs = brandViewDocs(modelDocs, certificates, dataloggers).filter((d) => !q.trim() || norm(`${d.title} ${d.product}`).includes(norm(q.trim())));
   const showGrid = !docsBrand;
   const [fuzzy, setFuzzy] = useState<string[]>([]);
@@ -213,6 +216,7 @@ function Index() {
     <main className="mx-auto min-h-screen max-w-6xl px-4 pb-28 pt-4">
       <header className="relative mb-4 text-center">
         <PublishUrlSettings extra={<OfflineDownload ids={allIds} />} />
+        <AddFiles target={{ brand: cat, family, model }} categories={data.categories} language={lang} />
         <button
           onClick={cycleLang}
           aria-label="تبديل لغة الكتالوجات المعروضة بين العربية والإنجليزية"

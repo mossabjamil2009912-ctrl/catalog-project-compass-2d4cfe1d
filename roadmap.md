@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Add protected upper-left PDF uploads to the current list; verify model scoping, covers and upload flow.
 - [x] Expose indexed product summaries/specs and paginated PDF text through public read-only APIs; 63 profiles, 926 chunks, anonymous search/pagination and 220 tests passed.
 - [ ] Publish public specs API update (waiting for owner to publish; current published route returns 404).
 - [x] Archive all 562 CDN pointers as independent checksummed Git-sized copies; full unpack verification and 6 archive tests passed

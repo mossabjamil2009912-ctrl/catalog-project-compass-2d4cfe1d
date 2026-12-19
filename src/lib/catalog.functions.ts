@@ -15,7 +15,8 @@ async function admin() {
 }
 
 function checkCode(code: string) {
-  if (code !== "2027") throw new Error("رمز الدخول غير صحيح");
+  const expected = process.env["CATALOG_ADMIN_CODE"];
+  if (!expected || !code || code !== expected) throw new Error("رمز الإدارة غير صحيح أو لم يتم إعداده");
 }
 
 export type CatalogItem = {
@@ -28,6 +29,7 @@ export type CatalogItem = {
   page_count: number;
   created_at: string;
   cover_url: string | null;
+  file_url: string | null;
 };
 
 export const listCatalogs = createServerFn({ method: "GET" }).handler(async () => {
@@ -37,6 +39,12 @@ export const listCatalogs = createServerFn({ method: "GET" }).handler(async () =
     sb.from("catalogs").select("*").order("created_at", { ascending: false }),
   ]);
   const list = rows ?? [];
+  const fileMap = new Map<string, string>();
+  const files = list.map((r) => r.file_path).filter((p): p is string => !!p && !p.startsWith("/"));
+  if (files.length) {
+    const { data } = await sb.storage.from(BUCKET).createSignedUrls(files, 60 * 60 * 24);
+    data?.forEach((d) => d.path && d.signedUrl && fileMap.set(d.path, d.signedUrl));
+  }
   const covers = list.map((r) => r.cover_path).filter((p): p is string => !!p && !p.startsWith("/"));
   const urlMap = new Map<string, string>();
   if (covers.length) {
@@ -53,6 +61,7 @@ export const listCatalogs = createServerFn({ method: "GET" }).handler(async () =
     page_count: r.page_count,
     created_at: r.created_at,
     cover_url: r.cover_path ? (r.cover_path.startsWith("/") ? r.cover_path : (urlMap.get(r.cover_path) ?? null)) : null,
+    file_url: r.file_path.startsWith("/") ? r.file_path : (fileMap.get(r.file_path) ?? null),
   }));
   return { categories: cats ?? [], catalogs };
 });
