@@ -1,5 +1,5 @@
 # Roadmap
-- [ ] Verify independent archive and unified new-project restoration command; save changes in Git.
+- [x] Unified check/refresh/restore commands; 564 assets archived and verified offline, 12 archive tests passed. New-account restore itself not rehearsed on a second project.
 - [ ] Add protected upper-left PDF uploads to the current list; verify model scoping, covers and upload flow.
 - [x] Expose indexed product summaries/specs and paginated PDF text through public read-only APIs; 63 profiles, 926 chunks, anonymous search/pagination and 220 tests passed.
 - [ ] Publish public specs API update (waiting for owner to publish; current published route returns 404).
@@ -8,7 +8,7 @@
 - [ ] Confirm newest changes reach GitHub (Git sync status is owner-controlled)
 - [x] Separate datalogger/monitoring documents into an adjacent brand-wide button; Solis (6) and Deye (4), desktop/mobile, Arabic/English and All/Certificates exclusion verified
 - [x] Separate brand certificates buttons; six brands, desktop/mobile, English labels and product reset verified
-- [x] Connect GitHub API in the newly moved workspace; account verified
+- [x] Connect GitHub API in the newly moved workspace; account verified (reconnected again 2026-12-23)
 - [x] Add reviewed Solis video cards; desktop/mobile filters, covers, direct video playback and certificate order verified. The 75–125K manufacturer page has no playable source; no substitute series added.
 - [x] HiTHIUM: drop family bar; Deye: single/three phase bar
 - [x] Remove main manual/storage buttons; audit all product document lists, repair cover fallbacks, and remove confirmed/replaced duplicate specifications without hiding distinct variants or translations; 67 product/language selections and 245 covers verified, 97 tests passed, Deye/A300/Suntech manuals opened.
