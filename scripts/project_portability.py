@@ -46,8 +46,12 @@ def seal(root):
         if entry["columns"] != columns:
             raise ValueError(f"Inconsistent columns for {table}")
         entry["rows"] += count
+    marker = root / "backup/database/live-comparison.json"
+    status = "archived_snapshot_not_live_export"
+    if marker.exists():
+        status = "matched_live_app_tables_on_" + json.loads(marker.read_text())["compared_on"]
     manifest = {"version": 1, "verified_at": datetime.now(timezone.utc).isoformat(),
-                "database_status": "archived_snapshot_not_live_export", "tables": tables, "files": files}
+                "database_status": status, "tables": tables, "files": files}
     (root / INVENTORY).write_text(json.dumps(manifest, indent=2) + "\n")
 
 
@@ -113,7 +117,7 @@ def main():
         subprocess.run([sys.executable, str(ROOT / "scripts/backup_assets.py")], check=True)
         seal(ROOT)
         check(ROOT)
-        print("Files refreshed; existing database CSVs were NOT updated.")
+        print("Files refreshed; database CSVs are not re-read from live data by this command.")
     elif args.action == "check":
         check(ROOT)
     else:

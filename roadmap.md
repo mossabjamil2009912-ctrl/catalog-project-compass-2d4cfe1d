@@ -6,7 +6,7 @@
 - [x] Expose indexed product summaries/specs and paginated PDF text through public read-only APIs; 63 profiles, 926 chunks, anonymous search/pagination and 220 tests passed.
 - [ ] Publish public specs API update (waiting for owner to publish; current published route returns 404).
 - [x] Archive all 562 CDN pointers as independent checksummed Git-sized copies; full unpack verification and 6 archive tests passed
-- [ ] Add current full Cloud data export (waiting for owner to upload Export data result)
+- [x] Data snapshot matched to live app tables on 2026-12-23 (6 tables, row checksums identical; 0 user accounts, 0 storage files); ZIP rebuilt from it
 - [ ] Confirm newest changes reach GitHub (Git sync status is owner-controlled)
 - [x] Separate datalogger/monitoring documents into an adjacent brand-wide button; Solis (6) and Deye (4), desktop/mobile, Arabic/English and All/Certificates exclusion verified
 - [x] Separate brand certificates buttons; six brands, desktop/mobile, English labels and product reset verified

@@ -1,0 +1,18 @@
+{
+  "compared_on": "2026-12-23",
+  "method": "Row counts and per-row content checksums of every column compared between the live app tables and these CSV files.",
+  "tables": {
+    "categories": 6,
+    "catalogs": 66,
+    "catalog_profiles": 63,
+    "catalog_chunks": 926,
+    "brand_documents": 0,
+    "app_settings": 1
+  },
+  "result": "identical",
+  "not_included": [
+    "user accounts (0 existed)",
+    "storage bucket files (0 existed)",
+    "secrets and connections"
+  ]
+}

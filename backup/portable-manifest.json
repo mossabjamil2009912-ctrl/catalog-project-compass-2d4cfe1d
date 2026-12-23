@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "verified_at": "2026-12-23T16:50:48.786858+00:00",
-  "database_status": "archived_snapshot_not_live_export",
+  "verified_at": "2026-12-23T17:02:37.260087+00:00",
+  "database_status": "matched_live_app_tables_on_2026-12-23",
   "tables": {
     "app_settings": {
       "rows": 1,
@@ -73,7 +73,7 @@
   "files": [
     {
       "path": "backup/database/app_settings.csv",
-      "sha256": "f5902d4145a3b00fe567db5cfa786c1b73b333597acdf5681541b8337b0352ec",
+      "sha256": "2afeef02001d4c05f11fd75994a647e8052b60e6300a4bd36192785be86b4daf",
       "size": 68
     },
     {
@@ -138,13 +138,18 @@
     },
     {
       "path": "backup/database/catalogs.csv",
-      "sha256": "fdab4b861c07f1c5ef28293edcd232d928c95da749b06b0dd26139d55bdcb099",
-      "size": 49125
+      "sha256": "704d49cf2f5a6a8548bf4d868e441849c9c9d791f062616db059c051c53e7cc7",
+      "size": 49177
     },
     {
       "path": "backup/database/categories.csv",
       "sha256": "00847ec14421b0b141e8f04c5bccc2c7eab4faa89844982f257477596c2e253c",
       "size": 563
+    },
+    {
+      "path": "backup/database/live-comparison.json",
+      "sha256": "aaada7862c5459ec9c25780fdea5a3f9da7dbe4fa2d933a3dc29e0bebcce4a17",
+      "size": 480
     },
     {
       "path": "drizzle/migrations/0000_import_catalog_schema.sql",
