@@ -78,6 +78,11 @@ def main():
                         changed = changed.replace(old, new)
                     if changed != text:
                         path.write_text(changed)
+            # Keep the offline archive aligned with the new project's pointers
+            # so verification and a later migration remain repeatable.
+            for entry in manifest["assets"]:
+                entry["old_url"] = replacements[entry["old_url"]]
+            (archive / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print(f"{'Uploaded' if args.upload else 'Verified'} {len(manifest['assets'])} archived assets")
 
 

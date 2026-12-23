@@ -32,12 +32,22 @@ def archive_file(source, destination):
 def main():
     destination = ROOT / "backup/assets"
     destination.mkdir(parents=True, exist_ok=True)
+    previous_path = destination / "manifest.json"
+    previous = json.loads(previous_path.read_text()) if previous_path.exists() else {"assets": []}
+    saved = {entry["pointer"]: entry for entry in previous["assets"]}
     pointers = sorted(list((ROOT / "src/assets").rglob("*.asset.json")) +
                       list((ROOT / "public").rglob("*.asset.json")))
     entries, failures = [], []
     with tempfile.TemporaryDirectory(prefix="catalog-assets-", dir="/tmp") as tmp:
         def fetch(pointer):
             asset = json.loads(pointer.read_text())
+            entry = saved.get(str(pointer.relative_to(ROOT)))
+            if entry and entry["old_url"] == asset["url"] and entry["size"] == asset["size"]:
+                valid = all((destination / part["file"]).exists()
+                            and hashlib.sha256((destination / part["file"]).read_bytes()).hexdigest() == part["sha256"]
+                            for part in entry["parts"])
+                if valid:
+                    return entry, None
             output = pathlib.Path(tmp) / asset["asset_id"]
             result = subprocess.run(["lovable-assets", "get", "--file", str(pointer),
                                      "--output", str(output)], capture_output=True, text=True)
@@ -61,9 +71,10 @@ def main():
                 "complete": not failures and len(entries) == len(pointers)}
     (destination / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     referenced = {part["file"] for entry in entries for part in entry["parts"]}
-    for part in destination.glob("*.gzpart"):
-        if part.name not in referenced:
-            part.unlink()
+    if manifest["complete"]:
+        for part in destination.glob("*.gzpart"):
+            if part.name not in referenced:
+                part.unlink()
     print(f"Archived {len(entries)} of {len(pointers)} assets; {len(failures)} failures", flush=True)
     if failures:
         raise SystemExit(1)

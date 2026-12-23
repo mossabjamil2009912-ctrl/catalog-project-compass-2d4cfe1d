@@ -7980,6 +7980,34 @@
       ]
     },
     {
+      "pointer": "src/assets/suntech/d66-715-745w.jpg.asset.json",
+      "old_url": "/__l5e/assets-v1/72c27e06-e1dc-4e09-88f0-2a0e5dcdef67/d66-715-745w.jpg",
+      "filename": "d66-715-745w.jpg",
+      "sha256": "c42365bf256dcd3ef6712ca4cb922089d267b726f18332875c71b0b4030bf315",
+      "size": 122371,
+      "parts": [
+        {
+          "file": "c42365bf256dcd3ef6712ca4cb922089d267b726f18332875c71b0b4030bf315.0000.gzpart",
+          "size": 108282,
+          "sha256": "d4ee9bcfc183b9caa099f18b1d3900cd23ecf9a773807e5c102d46b7c6078786"
+        }
+      ]
+    },
+    {
+      "pointer": "src/assets/suntech/d66-715-745w.pdf.asset.json",
+      "old_url": "/__l5e/assets-v1/491ffa6a-aaa8-4eaa-a343-378be6d3742c/d66-715-745w.pdf",
+      "filename": "d66-715-745w.pdf",
+      "sha256": "ca8f6d3c439e74579c3104f77c837300a079c8a5781731e744172a408d6fb613",
+      "size": 1818878,
+      "parts": [
+        {
+          "file": "ca8f6d3c439e74579c3104f77c837300a079c8a5781731e744172a408d6fb613.0000.gzpart",
+          "size": 1126974,
+          "sha256": "1c4ce3c9c7bc8c69aa70687c423ba1c6588925fb579129bb15b41ad3e65c803d"
+        }
+      ]
+    },
+    {
       "pointer": "src/assets/suntech/global-installation-manual-2026.jpg.asset.json",
       "old_url": "/__l5e/assets-v1/f93cb95e-ca34-491f-8277-c959bc2f993e/global-installation-manual-2026.jpg",
       "filename": "global-installation-manual-2026.jpg",

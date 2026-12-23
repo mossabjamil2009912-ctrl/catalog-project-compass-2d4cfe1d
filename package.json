@@ -4,6 +4,10 @@
   "sideEffects": false,
   "type": "module",
   "scripts": {
+    "backup:check": "python3 scripts/project_portability.py check",
+    "backup:refresh": "python3 scripts/project_portability.py refresh",
+    "restore:project": "python3 scripts/project_portability.py restore",
+    "test:backup": "python3 -m unittest discover -s scripts/tests -v",
     "dev": "vite dev",
     "build": "vite build",
     "build:dev": "vite build --mode development",
