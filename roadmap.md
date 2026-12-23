@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Removed 264 unassociated Pylontech documents; kept 45 reviewed stocked-model documents. Pruned unused pointers, covers and archive parts.
+- [x] Clean ZIP prepared and integrity-checked (about 505 MiB); 300 archived assets, 469 bundled files, 227 app tests, 12 archive tests and all 13 product lists verified; mobile UF5000 PDF opens. Full current Cloud export still requires owner upload.
 - [x] Unified check/refresh/restore commands; 564 assets archived and verified offline, 12 archive tests passed. New-account restore itself not rehearsed on a second project.
 - [ ] Add protected upper-left PDF uploads to the current list; verify model scoping, covers and upload flow.
 - [x] Expose indexed product summaries/specs and paginated PDF text through public read-only APIs; 63 profiles, 926 chunks, anonymous search/pagination and 220 tests passed.

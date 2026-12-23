@@ -3,6 +3,13 @@ import { allPylontechDocuments, docsForPylontechModel, PYLONTECH_FAMILIES, pylon
 import manifest from "../../public/brand-docs/pylontech.json";
 
 describe("stocked Pylontech families", () => {
+  it("keeps only documents associated with stocked models, including verified shared files", () => {
+    const associated = new Set(PYLONTECH_FAMILIES.flatMap((family) =>
+      family.models.flatMap((model) => docsForPylontechModel(manifest, model).map((doc) => doc.id))));
+    expect(manifest.filter((doc) => !associated.has(doc.id)).map((doc) => doc.id)).toEqual([]);
+    expect(manifest.some((doc) => doc.id === "pylontech-3")).toBe(false);
+    expect(docsForPylontechModel(manifest, "Fidus 5.12kWh").some((doc) => doc.id === "pylontech-13")).toBe(true);
+  });
   it("places RV12 batteries together", () => {
     expect(PYLONTECH_FAMILIES.find((f) => f.id === "rv12")?.models).toEqual(["RV12100CH", "RV12200", "RV12314"]);
   });

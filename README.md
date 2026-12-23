@@ -1,24 +1,35 @@
-# Catalog Import Hub
+# مكتبة منتجات أكتس
 
-اريد استيراد مشروع الكتالوجات
+كود المشروع وملفاته ونسخ مستقلة من وثائقه، دون اشتراط الوصول إلى حساب Lovable السابق لاسترجاع الملفات المؤرشفة.
 
-This project was built with [Lovable](https://lovable.dev).
+## النقل إلى حساب جديد
 
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/4c13c364-5cfc-416e-a3cb-37946ec9c987).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+اقرأ `backup/RESTORE.md` أولًا. استيراد الكود وحده لا يفعّل Lovable Cloud ولا يستعيد البيانات أو الأسرار تلقائيًا.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run backup:check
+```
+
+بعد تفعيل Cloud وتطبيق المخطط في مشروع جديد ذي جداول فارغة، اتبع تعليمات الاستعادة. لا تشغّل الاستعادة على المشروع الحالي.
+
+## محتويات النسخة
+
+- `src/`: التطبيق والبحث والمساعد والواجهات العامة.
+- `public/`: ملفات التطبيق والكتالوجات والأغلفة المحلية.
+- `backup/assets/`: نسخ فعلية مضغوطة، مع فحص بصمات الملفات واستعادتها إلى الحساب الجديد.
+- `backup/database/`: لقطة بيانات سابقة، وليست تصديرًا حديثًا كاملًا من Cloud.
+- `drizzle/migrations/`: المخطط والسياسات؛ يراجعها المساعد ويطبقها في المشروع الجديد.
+- `scripts/`: أدوات الفحص والاستعادة والاختبارات.
+
+تحتوي قائمة Pylontech على 45 وثيقة مرتبطة بالموديلات الـ13 المعروضة، بما فيها الملفات المشتركة التي روجعت. حُذفت 264 وثيقة غير مرتبطة من القائمة ونسخها غير المستخدمة، دون تعديل بيانات Cloud الحية.
+
+لم تُضمّن الأسرار أو حسابات المستخدمين أو ملفات البيئة في النسخة الموزعة. الملفات المرفوعة إلى Cloud التي لا تملك نسخة مؤرشفة تحتاج إلى تصدير منفصل؛ لا تفترض أن ZIP ينقل كل بيانات الموقع الحية.
+
+## التطوير
+
+```sh
+bun run dev
+bun run test --maxWorkers=2
+bun run test:backup
 ```
